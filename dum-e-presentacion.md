@@ -1,0 +1,32 @@
+---
+layout: default
+title: Presentación
+parent: D.U.M-E
+nav_order: 3
+---
+
+# Presentación del proyecto
+
+<div class="site-page-intro">
+	<p class="site-eyebrow">PROYECTO FINAL · DOCUMENTACIÓN</p>
+	<p class="site-page-lead">Consulta la presentación del proyecto D.U.M-E en línea o descarga el archivo PowerPoint.</p>
+</div>
+
+El visor de Microsoft Office muestra una copia preparada sin las fuentes incrustadas que provocaban errores al cargarlas. Puede sustituirlas por las fuentes disponibles en el visor; para conservar la presentación original, usa el enlace de descarga. El visor requiere conexión a internet y que el sitio publicado sea accesible.
+
+<div class="responsive-embed">
+	<iframe
+		src="https://view.officeapps.live.com/op/embed.aspx?src={{ '/assets/Dume-visor.pptx' | absolute_url | uri_escape }}"
+		title="Presentación del proyecto D.U.M-E"
+		loading="lazy"
+		allowfullscreen>
+	</iframe>
+</div>
+
+<p><a href="{{ '/assets/Dume.pptx' | relative_url }}" download>Descargar la presentación D.U.M-E (PPTX)</a></p>
+
+## Navegación del proyecto
+
+- [Concepto y arquitectura](07-proyecto-dum-e.md)
+- [Materiales y seguridad](dum-e-materiales-seguridad.md)
+- [Inicio de D.U.M-E](index.md)

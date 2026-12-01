@@ -1,49 +1,47 @@
 ---
 layout: default
-title: Portafolio de prácticas
-description: Portafolio de prácticas académicas de la materia Integración Mecatrónica, con proyectos de electrónica, CAD y fabricación digital.
+title: D.U.M-E
+description: Proyecto de un brazo robótico articulado de seis grados de libertad con transmisión por poleas síncronas.
 nav_order: 1
+has_children: true
 ---
 
-# Portafolio de prácticas
+# D.U.M-E
 
 <div class="site-home-intro">
-	<p class="site-eyebrow">INTEGRACIÓN MECATRÓNICA · PORTAFOLIO ACADÉMICO</p>
-	<p class="site-home-lead">Prácticas y proyectos que integran electrónica, diseño CAD y procesos de fabricación digital.</p>
+	<p class="site-eyebrow">PROYECTO FINAL · INTEGRACIÓN MECATRÓNICA</p>
+	<p class="site-home-lead">Dispositivo Universal de Manipulación Experimental: propuesta de un brazo robótico articulado de seis grados de libertad para tareas de manipulación y pick and place.</p>
 	<div class="site-home-facts">
-		<span><strong>01</strong> Sistemas electrónicos</span>
-		<span><strong>02</strong> Diseño mecánico</span>
-		<span><strong>CAD</strong> Autodesk Inventor</span>
+		<span><strong>6 GDL</strong> brazo articulado</span>
+		<span><strong>0,77 m</strong> alcance horizontal planteado</span>
+		<span><strong>1,5 kg</strong> carga nominal prevista</span>
 	</div>
 </div>
 
-<figure class="site-home-feature">
-	<a href="{{ '/assets/brazo_3d/ensamble_3d.png' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Ensamble CAD · brazo robótico" aria-label="Ampliar el render del brazo robótico">
-		<img src="{{ '/assets/brazo_3d/ensamble_3d.png' | relative_url }}" alt="Render CAD de un brazo robótico de tres grados de libertad" fetchpriority="high">
-	</a>
-	<figcaption>Diseño mecánico · ensamble de tres grados de libertad</figcaption>
-</figure>
+La propuesta de D.U.M-E traslada los actuadores principales hacia la base y transmite el movimiento a las articulaciones mediante poleas y correas síncronas. La intención es reducir la masa móvil del brazo. Las cifras publicadas son objetivos de diseño y requieren validación mediante cálculos y pruebas del prototipo.
 
-<nav class="site-project-navigation" aria-label="Áreas del proyecto">
-	<a href="{{ '/05-creacion-de-pcbs/' | relative_url }}">
-		<span class="site-project-navigation__number">01</span>
-		<span class="site-project-navigation__category">ELECTRÓNICA EMBEBIDA</span>
-		<strong>Creación de PCBs</strong>
-		<span class="site-project-navigation__description">Circuito con ATtiny45V, secuencia de LEDs, documentación y visor 3D.</span>
-		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
-	</a>
-	<a href="{{ '/06-modelado-de-robot-3d/' | relative_url }}">
-		<span class="site-project-navigation__number">02</span>
-		<span class="site-project-navigation__category">DISEÑO MECÁNICO</span>
-		<strong>Diseño de brazo robótico</strong>
-		<span class="site-project-navigation__description">Piezas para impresión 3D y perfiles para corte láser CNC.</span>
-		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
-	</a>
+## Explora el proyecto
+
+<nav class="site-project-navigation" aria-label="Subpáginas del proyecto D.U.M-E">
 	<a href="{{ '/07-proyecto-dum-e/' | relative_url }}">
+		<span class="site-project-navigation__number">01</span>
+		<span class="site-project-navigation__category">PROPUESTA</span>
+		<strong>Concepto y arquitectura</strong>
+		<span class="site-project-navigation__description">Descripción del brazo, sus actuadores, transmisión y parámetros iniciales.</span>
+		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
+	</a>
+	<a href="{{ '/dum-e-materiales-seguridad/' | relative_url }}">
+		<span class="site-project-navigation__number">02</span>
+		<span class="site-project-navigation__category">DISEÑO RESPONSABLE</span>
+		<strong>Materiales y seguridad</strong>
+		<span class="site-project-navigation__description">Criterios de selección de materiales y medidas previstas para una operación segura.</span>
+		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
+	</a>
+	<a href="{{ '/dum-e-presentacion/' | relative_url }}">
 		<span class="site-project-navigation__number">03</span>
-		<span class="site-project-navigation__category">PROYECTO FINAL · 6-DOF</span>
-		<strong>D.U.M-E</strong>
-		<span class="site-project-navigation__description">Brazo articulado con transmisión por poleas síncronas, criterios de diseño y presentación integrada.</span>
+		<span class="site-project-navigation__category">DOCUMENTACIÓN</span>
+		<strong>Presentación</strong>
+		<span class="site-project-navigation__description">Consulta la presentación completa del proyecto o descarga el archivo PowerPoint.</span>
 		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
 	</a>
 </nav>

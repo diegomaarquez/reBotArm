@@ -2,6 +2,8 @@
 layout: default
 title: Diseño del brazo robótico
 nav_order: 7
+nav_exclude: true
+search_exclude: true
 ---
 
 # Diseño del brazo robótico
