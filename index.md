@@ -3,6 +3,7 @@ layout: default
 title: D.U.M-E
 description: Proyecto de un brazo robótico articulado de seis grados de libertad con transmisión por poleas síncronas.
 nav_order: 1
+parent: Prácticas
 has_children: true
 ---
 

@@ -1,9 +1,8 @@
 ---
 layout: default
 title: Creación de PCBs
-nav_order: 6
-nav_exclude: true
-search_exclude: true
+parent: Prácticas
+nav_order: 3
 ---
 
 # Creación de PCBs
