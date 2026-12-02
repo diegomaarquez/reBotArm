@@ -1383,19 +1383,28 @@ body:has(#main-content .robot-arm-gallery) .page-content {
   background: rgba(120, 180, 221, .06);
 }
 
-.main-content table {
-  border-color: rgba(174, 198, 219, .17);
-  background: rgba(21, 30, 39, .76);
+#main-content table {
+  border-color: rgba(174, 198, 219, .22) !important;
+  background: #18232d !important;
 }
 
-.main-content th {
-  background: #222f3b;
-  color: #e4edf5;
+#main-content th {
+  background: #293a4b !important;
+  color: #f0f5f9 !important;
 }
 
-.main-content td,
-.main-content th {
-  border-color: rgba(174, 198, 219, .17);
+#main-content td,
+#main-content th {
+  border-color: rgba(174, 198, 219, .22) !important;
+}
+
+#main-content td {
+  background: #1b2833 !important;
+  color: #dce6ef !important;
+}
+
+#main-content tbody tr:nth-child(even) td {
+  background: #202f3b !important;
 }
 
 .site-home-intro,
