@@ -2033,3 +2033,308 @@ body:has(#main-content .robot-arm-gallery) .page-content {
     padding: 1rem;
   }
 }
+
+:root {
+  --link-color: #83e7dc;
+  --page-accent-coral: #ff9a76;
+  --page-accent-violet: #c2a6ff;
+  --page-accent-amber: #ffd078;
+}
+
+html:not(:has(.robot-arm-gallery)),
+body:not(:has(.robot-arm-gallery)) {
+  background:
+    radial-gradient(ellipse at 9% 8%, rgba(35, 177, 174, .14), transparent 28rem),
+    radial-gradient(ellipse at 91% 19%, rgba(144, 91, 219, .15), transparent 32rem),
+    radial-gradient(ellipse at 76% 88%, rgba(238, 127, 92, .1), transparent 30rem),
+    linear-gradient(135deg, #121923 0%, #192231 47%, #141a25 100%) fixed !important;
+}
+
+body:not(:has(.robot-arm-gallery)) .site-header {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(125, 216, 218, .24);
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(110, 82, 181, .28), transparent 34%),
+    linear-gradient(105deg, #203b4a 0%, #263044 52%, #332b4b 100%) !important;
+  box-shadow: 0 8px 26px rgba(2, 8, 15, .2);
+}
+
+body:not(:has(.robot-arm-gallery)) .side-bar,
+body:not(:has(.robot-arm-gallery)) .side-bar-container {
+  border-right: 1px solid rgba(135, 174, 218, .17);
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(30, 184, 166, .13), transparent 46%),
+    radial-gradient(ellipse at 92% 70%, rgba(151, 92, 207, .13), transparent 46%),
+    linear-gradient(180deg, #233647 0%, #20283a 48%, #191f2c 100%) !important;
+  box-shadow: 8px 0 30px rgba(3, 8, 16, .12);
+}
+
+body:not(:has(.robot-arm-gallery)) .side-bar .nav-list .nav-list-link:hover {
+  color: #fff1d2 !important;
+  background: linear-gradient(90deg, rgba(255, 164, 111, .14), rgba(191, 142, 255, .09)) !important;
+}
+
+body:not(:has(.robot-arm-gallery)) .side-bar .nav-list .nav-list-link.active {
+  border-left: 3px solid #65dfd0;
+  background: linear-gradient(90deg, rgba(56, 205, 184, .2), rgba(164, 122, 224, .11), transparent) !important;
+  box-shadow: inset 3px 0 #65dfd0, 0 5px 16px rgba(5, 12, 21, .12);
+  color: #d7fff5 !important;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content main > h1 {
+  position: relative;
+  padding: 0 0 .85rem;
+  background: linear-gradient(100deg, #fff 4%, #9df0e3 48%, #d2b7ff 96%);
+  background-clip: text;
+  color: transparent !important;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content main > h1::after {
+  position: absolute;
+  bottom: .28rem;
+  left: 0;
+  width: min(9rem, 34%);
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #50d7c5, #9e8aff 62%, #ff9a76);
+  box-shadow: 0 0 18px rgba(98, 215, 203, .26);
+  content: "";
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content main > h2 {
+  margin-top: 2.4rem;
+  padding: .18rem 0 .55rem .85rem;
+  border-left: 3px solid #56d8c6;
+  background: linear-gradient(90deg, rgba(57, 191, 173, .1), rgba(133, 106, 196, .055) 44%, transparent 84%);
+  color: #d8fff5 !important;
+  text-shadow: 0 4px 20px rgba(57, 191, 173, .12);
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content main > h2:nth-of-type(3n + 2) {
+  border-left-color: #ba98ff;
+  background: linear-gradient(90deg, rgba(151, 107, 218, .15), rgba(133, 106, 196, .05) 48%, transparent 84%);
+  color: #e4d7ff !important;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content main > h2:nth-of-type(3n) {
+  border-left-color: #ff9c78;
+  background: linear-gradient(90deg, rgba(232, 127, 94, .13), rgba(133, 106, 196, .04) 48%, transparent 84%);
+  color: #ffe0d2 !important;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content main > h3 {
+  color: #f5d28f !important;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content main a:not(.site-project-navigation a):not(.site-section-navigation a):not(.pcb-diagram-link):not(.control-web-source a) {
+  text-decoration-color: rgba(99, 224, 207, .48) !important;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content main a:not(.site-project-navigation a):not(.site-section-navigation a):not(.pcb-diagram-link):not(.control-web-source a):hover {
+  color: #ffd19a !important;
+  text-decoration-color: rgba(255, 177, 121, .8) !important;
+}
+
+body:not(:has(.robot-arm-gallery)) .site-home-intro,
+body:not(:has(.robot-arm-gallery)) .site-page-intro {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(134, 174, 224, .28);
+  border-left: 4px solid #54d9c6;
+  border-radius: 0 1.15rem 1.15rem 0;
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(160, 116, 229, .18), transparent 37%),
+    radial-gradient(ellipse at 5% 110%, rgba(56, 210, 183, .13), transparent 44%),
+    linear-gradient(115deg, rgba(29, 66, 77, .72), rgba(39, 43, 68, .68) 63%, rgba(32, 35, 54, .82));
+  box-shadow: 0 16px 38px rgba(4, 9, 17, .24), inset 0 1px rgba(255, 255, 255, .035);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-home-intro::after,
+body:not(:has(.robot-arm-gallery)) .site-page-intro::after {
+  position: absolute;
+  top: -3.2rem;
+  right: 1.4rem;
+  width: 7rem;
+  height: 7rem;
+  border: 1px solid rgba(171, 148, 237, .18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1rem rgba(171, 148, 237, .035), 0 0 0 2rem rgba(87, 220, 199, .025);
+  content: "";
+  pointer-events: none;
+}
+
+body:not(:has(.robot-arm-gallery)) .site-eyebrow {
+  color: #83e7dc !important;
+  text-shadow: 0 0 14px rgba(83, 219, 199, .22);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-home-facts {
+  border-top-color: rgba(175, 164, 231, .24);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-home-facts span {
+  padding: .38rem .72rem;
+  border: 1px solid rgba(121, 177, 204, .22);
+  border-radius: 99px;
+  background: rgba(10, 23, 35, .28);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-home-facts span:nth-child(3n + 1) strong {
+  color: #6de1d0 !important;
+}
+
+body:not(:has(.robot-arm-gallery)) .site-home-facts span:nth-child(3n + 2) strong {
+  color: #ffd078 !important;
+}
+
+body:not(:has(.robot-arm-gallery)) .site-home-facts span:nth-child(3n) strong {
+  color: #c3a6ff !important;
+}
+
+body:not(:has(.robot-arm-gallery)) .site-project-navigation > a {
+  min-height: 14rem;
+  overflow: hidden;
+  border: 1px solid rgba(147, 177, 217, .21);
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, var(--card-glow), transparent 48%),
+    linear-gradient(145deg, #202c3b, #1a2231 72%);
+  box-shadow: 0 12px 30px rgba(3, 8, 15, .2), inset 0 1px rgba(255, 255, 255, .035);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-project-navigation > a::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--card-accent), transparent 85%);
+  content: "";
+}
+
+body:not(:has(.robot-arm-gallery)) .site-project-navigation > a:nth-child(4n + 1) {
+  --card-accent: #50d7c5;
+  --card-glow: rgba(38, 200, 178, .18);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-project-navigation > a:nth-child(4n + 2) {
+  --card-accent: #b393ff;
+  --card-glow: rgba(157, 107, 226, .2);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-project-navigation > a:nth-child(4n + 3) {
+  --card-accent: #ff9b76;
+  --card-glow: rgba(236, 117, 83, .18);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-project-navigation > a:nth-child(4n) {
+  --card-accent: #ffd078;
+  --card-glow: rgba(229, 176, 76, .16);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-project-navigation > a:hover {
+  transform: translateY(-5px);
+  border-color: var(--card-accent);
+  box-shadow: 0 21px 42px rgba(3, 8, 15, .34), 0 0 24px var(--card-glow);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-project-navigation__number,
+body:not(:has(.robot-arm-gallery)) .site-project-navigation__action {
+  color: var(--card-accent);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-project-navigation__category {
+  color: var(--card-accent);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-section-navigation {
+  padding: .25rem .4rem 0;
+  border: 1px solid rgba(130, 162, 206, .19);
+  border-radius: .8rem;
+  background: linear-gradient(100deg, rgba(25, 46, 61, .8), rgba(41, 35, 62, .68));
+  box-shadow: 0 8px 24px rgba(3, 8, 15, .15);
+}
+
+body:not(:has(.robot-arm-gallery)) .site-section-navigation a:hover,
+body:not(:has(.robot-arm-gallery)) .site-section-navigation a:focus-visible {
+  border-bottom-color: #ffad79;
+  color: #ffe2bb !important;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content table {
+  overflow: hidden;
+  border: 1px solid rgba(127, 166, 213, .25) !important;
+  border-radius: .8rem;
+  box-shadow: 0 12px 30px rgba(4, 9, 17, .17);
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content th {
+  background: linear-gradient(105deg, #294a58, #393655 58%, #51404a) !important;
+  color: #fff6e8 !important;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content td {
+  background: rgba(25, 38, 52, .94) !important;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content tbody tr:nth-child(even) td {
+  background: rgba(33, 42, 59, .96) !important;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content tbody tr td:first-child {
+  box-shadow: inset 3px 0 rgba(79, 212, 193, .7);
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content tbody tr:nth-child(3n + 2) td:first-child {
+  box-shadow: inset 3px 0 rgba(183, 147, 255, .8);
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content tbody tr:nth-child(3n) td:first-child {
+  box-shadow: inset 3px 0 rgba(255, 155, 118, .8);
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content blockquote {
+  border-left: 4px solid #a68aff;
+  border-radius: 0 .65rem .65rem 0;
+  background: linear-gradient(100deg, rgba(137, 95, 205, .14), rgba(46, 72, 90, .13));
+  box-shadow: 0 10px 24px rgba(5, 9, 18, .15);
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content pre,
+body:not(:has(.robot-arm-gallery)) #main-content .highlight,
+body:not(:has(.robot-arm-gallery)) #main-content .highlighter-rouge {
+  border-color: rgba(168, 137, 242, .27);
+  border-radius: .8rem;
+  box-shadow: 0 12px 28px rgba(4, 9, 17, .19), inset 3px 0 #9b83e9;
+}
+
+body:not(:has(.robot-arm-gallery)) .pcb-stl-viewer,
+body:not(:has(.robot-arm-gallery)) .pcb-diagram-link,
+body:not(:has(.robot-arm-gallery)) .site-home-feature {
+  border-color: rgba(112, 193, 205, .26);
+  border-radius: .9rem;
+  box-shadow: 0 16px 36px rgba(3, 8, 15, .26);
+}
+
+body:not(:has(.robot-arm-gallery)) .pcb-stl-viewer__controls {
+  background: linear-gradient(100deg, #213c49, #302a48 68%, #3b303b);
+}
+
+body:not(:has(.robot-arm-gallery)) .pcb-stl-viewer__controls button {
+  border-radius: .55rem;
+}
+
+body:not(:has(.robot-arm-gallery)) .pcb-stl-viewer__controls button:hover {
+  border-color: #ffc078;
+  background: rgba(142, 90, 43, .32);
+  color: #ffe0ad;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(:has(.robot-arm-gallery)) .site-project-navigation > a {
+    transition: none;
+  }
+}
