@@ -41,14 +41,18 @@ El prototipo utiliza dos fuentes conmutadas de 12 V y 50 A, cada una con tres ca
 
 | Fuente | Canal / conversor | Actuadores o carga |
 |---|---|---|
-| Fuente 1 | Canal 1 → step-down 5 V, 3 A | Servomotores y/o distribución final por confirmar |
-| Fuente 1 | Canal 2 → step-down 5 V, 3 A | Servomotores y/o distribución final por confirmar |
+| Fuente 1 | Canal 1 → step-down 5 V, 3 A | RDS5180 de 80 kgf·cm — Yaw |
+| Fuente 1 | Canal 2 → step-down 5 V, 3 A | DS3218 de 40 kgf·cm — Roll y DS3218 de 20 kgf·cm — gripper |
 | Fuente 1 | Canal 3 → step-up 12 V a 24 V | Motor NEMA 34 del hombro |
 | Fuente 2 | Canal 1 → DRV8825 | NEMA 17 de la base |
 | Fuente 2 | Canal 2 → DRV8825 | NEMA 17 del codo |
 | Fuente 2 | Canal 3 → DRV8825 | NEMA 17 del Pitch |
 
-Esta distribución debe completarse físicamente con los valores y separadores de masa utilizados en el prototipo. Cada canal de la fuente 2 entrega 12 V directamente al terminal de potencia de su DRV8825. La fuente 1 mantiene la alimentación separada de los servomotores y del NEMA 34 mediante los conversores.
+El canal 1 de la fuente 1 se convierte a 5 V y 3 A y alimenta exclusivamente el RDS5180 de Yaw, porque su consumo nominal o pico es mayor que el de los DS3218. El canal 2 tiene un segundo step-down de 5 V y 3 A que comparte su salida positiva entre el DS3218 de 40 kgf·cm de Roll y el DS3218 de 20 kgf·cm del gripper. Las tres cargas negativas deben quedar referenciadas al GND definido por el diseño de control.
+
+El canal 3 de la fuente 1 permanece separado y alimenta el step-up de 12 V a 24 V. La salida positiva de 24 V alimenta el NEMA 34 del hombro; la negativa regresa a GND de potencia. Cada canal de la fuente 2 entrega 12 V directamente a VMOT/VM y GND del DRV8825 correspondiente. Las señales STEP, DIR y EN llegan desde el controlador a cada driver y deben compartir la referencia lógica correcta.
+
+No conectar las salidas de los reguladores ni los canales en paralelo sin verificar que la topología lo permita. Comprobar la tensión y la capacidad bajo movimiento simultáneo, especialmente en el grupo compartido de 5 V del canal 2.
 
 ## Mapa de pistas de la PCB
 {: #mapa-pcb }
