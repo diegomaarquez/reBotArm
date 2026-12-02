@@ -18,47 +18,239 @@
        VARIABLES CSS (:root) - MODIFICA AQUÍ LOS COLORES Y ESTILO GENERAL
        ========================================================================= */
     :root {
-      --bg-app: #0b0f17;           /* Fondo principal de la pantalla */
-      --bg-panel: #131a26;         /* Fondo de tarjetas y secciones */
-      --bg-input: #0e1420;         /* Fondo de campos de texto y consola */
-      --border-color: #243044;     /* Color de bordes */
+      --bg-app: #0a1020;           /* Fondo principal de la pantalla */
+      --bg-panel: #151d31;         /* Fondo de tarjetas y secciones */
+      --bg-input: #0d1426;         /* Fondo de campos de texto y consola */
+      --border-color: #334261;     /* Color de bordes */
       --text-primary: #e6edf7;     /* Texto principal */
-      --text-muted: #8b9bb4;       /* Texto secundario y etiquetas */
+      --text-muted: #a3b2cc;       /* Texto secundario y etiquetas */
 
-      --accent: #00d4ff;           /* Color principal (sliders, botones activos) */
-      --accent-hover: #38e0ff;     /* Hover del color principal */
-      --status-ok: #10b981;        /* Verde: Conectado */
-      --status-warn: #f59e0b;      /* Amarillo/Ámbar: Conectando / Reconectando */
-      --status-err: #ef4444;       /* Rojo: Desconectado / Error / Paro */
+      --accent: #42e2d0;           /* Color principal (sliders, botones activos) */
+      --accent-hover: #83f4e7;     /* Hover del color principal */
+      --status-ok: #53e0a1;        /* Verde: Conectado */
+      --status-warn: #ffc15c;      /* Amarillo/Ámbar: Conectando / Reconectando */
+      --status-err: #ff6f91;        /* Rojo: Desconectado / Error / Paro */
+
+      --violet: #ad91ff;
+      --blue: #70b8ff;
+      --orange: #ffad66;
+      --pink: #ff83b6;
     }
 
     body {
       font-family: 'Inter', sans-serif;
-      background-color: var(--bg-app);
+      background:
+        radial-gradient(ellipse at 8% 4%, rgba(52, 211, 191, .16), transparent 28rem),
+        radial-gradient(ellipse at 94% 18%, rgba(135, 96, 255, .16), transparent 30rem),
+        radial-gradient(ellipse at 75% 94%, rgba(255, 139, 94, .12), transparent 28rem),
+        linear-gradient(145deg, #0a1020 0%, #11162b 48%, #101a28 100%);
       color: var(--text-primary);
       margin: 0;
       padding: 0;
+      min-height: 100vh;
+      background-attachment: fixed;
     }
 
     .font-mono-tech {
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Tarjetas con borde técnico sutil */
+    .max-w-6xl {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .max-w-6xl::before,
+    .max-w-6xl::after {
+      position: fixed;
+      z-index: -1;
+      width: 15rem;
+      height: 15rem;
+      border: 1px solid rgba(112, 184, 255, .12);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .max-w-6xl::before {
+      top: 42%;
+      left: -9rem;
+      box-shadow: 0 0 0 1.4rem rgba(112, 184, 255, .025), 0 0 0 2.8rem rgba(112, 184, 255, .02);
+    }
+
+    .max-w-6xl::after {
+      right: -9rem;
+      bottom: 4%;
+      border-color: rgba(255, 173, 102, .14);
+      box-shadow: 0 0 0 1.4rem rgba(255, 173, 102, .025), 0 0 0 2.8rem rgba(255, 173, 102, .02);
+    }
+
+    header {
+      position: relative;
+      padding: 1.25rem 1.25rem 1.4rem;
+      overflow: hidden;
+      border: 1px solid rgba(137, 161, 218, .24);
+      border-radius: 1.35rem;
+      background:
+        radial-gradient(ellipse at 90% 15%, rgba(173, 145, 255, .2), transparent 35%),
+        radial-gradient(ellipse at 15% 110%, rgba(66, 226, 208, .16), transparent 42%),
+        linear-gradient(120deg, rgba(28, 38, 67, .97), rgba(20, 32, 48, .96));
+      box-shadow: 0 20px 46px rgba(2, 6, 18, .38), inset 0 1px rgba(255, 255, 255, .08);
+    }
+
+    header::after {
+      position: absolute;
+      top: -4rem;
+      right: 12rem;
+      width: 11rem;
+      height: 11rem;
+      border: 1px solid rgba(66, 226, 208, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1rem rgba(66, 226, 208, .025), 0 0 0 2rem rgba(66, 226, 208, .02);
+      content: "";
+      pointer-events: none;
+    }
+
+    header h1 {
+      text-shadow: 0 2px 18px rgba(112, 184, 255, .18);
+    }
+
+    .control-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-top: .8rem;
+    }
+
+    .control-metrics span {
+      padding: .3rem .6rem;
+      border: 1px solid var(--metric-border);
+      border-radius: 999px;
+      background: var(--metric-bg);
+      color: var(--metric-color);
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .control-metrics span:nth-child(1) {
+      --metric-border: rgba(66, 226, 208, .35);
+      --metric-bg: rgba(17, 127, 116, .2);
+      --metric-color: #8af1e4;
+    }
+
+    .control-metrics span:nth-child(2) {
+      --metric-border: rgba(173, 145, 255, .35);
+      --metric-bg: rgba(101, 70, 177, .2);
+      --metric-color: #cbbaff;
+    }
+
+    .control-metrics span:nth-child(3) {
+      --metric-border: rgba(255, 173, 102, .35);
+      --metric-bg: rgba(161, 91, 33, .2);
+      --metric-color: #ffd09f;
+    }
+
+    /* Tarjetas con acentos de color y profundidad */
     .panel-card {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border-color);
+      position: relative;
+      border: 1px solid rgba(126, 151, 201, .26);
+      background:
+        radial-gradient(ellipse at 100% 0, var(--panel-glow, rgba(112, 184, 255, .12)), transparent 38%),
+        linear-gradient(145deg, rgba(25, 34, 55, .97), rgba(17, 25, 41, .98));
+      box-shadow: 0 18px 38px rgba(2, 6, 18, .28), inset 0 1px rgba(255, 255, 255, .045);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+      animation: panel-arrive .55s both;
+    }
+
+    .panel-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(133, 171, 235, .48);
+      box-shadow: 0 22px 44px rgba(2, 6, 18, .34), inset 0 1px rgba(255, 255, 255, .07);
+    }
+
+    .max-w-6xl > section.panel-card:nth-of-type(1) {
+      --panel-glow: rgba(66, 226, 208, .16);
+      animation-delay: .08s;
+    }
+
+    .max-w-6xl > section.panel-card:nth-of-type(2) {
+      --panel-glow: rgba(173, 145, 255, .18);
+      animation-delay: .16s;
+    }
+
+    .max-w-6xl > section.panel-card:nth-of-type(3) {
+      --panel-glow: rgba(255, 173, 102, .15);
+      animation-delay: .24s;
+    }
+
+    .max-w-6xl > section.panel-card:nth-of-type(1) h2 {
+      color: #69eadb !important;
+    }
+
+    .max-w-6xl > section.panel-card:nth-of-type(2) h2 {
+      color: #c1aaff !important;
+    }
+
+    .max-w-6xl > section.panel-card:nth-of-type(3) h3 {
+      color: #ffc17d !important;
+    }
+
+    @keyframes panel-arrive {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .input-tech {
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-color);
+      background: linear-gradient(135deg, rgba(11, 18, 34, .98), rgba(20, 25, 45, .96));
+      border: 1px solid rgba(113, 141, 197, .34);
       color: var(--text-primary);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, .22);
     }
     .input-tech:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
+      box-shadow: 0 0 0 3px rgba(66, 226, 208, .18), 0 0 22px rgba(66, 226, 208, .11);
+    }
+
+    #espIp:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(112, 184, 255, .18);
+    }
+
+    #espPort:focus {
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px rgba(173, 145, 255, .18);
+    }
+
+    #simModeToggle {
+      accent-color: var(--violet);
+    }
+
+    #btnConnect {
+      box-shadow: 0 8px 22px rgba(66, 226, 208, .2);
+    }
+
+    #btnConnect:hover {
+      filter: brightness(1.09);
+      box-shadow: 0 10px 28px rgba(66, 226, 208, .3);
+    }
+
+    #statusText {
+      color: #e5eaff;
+    }
+
+    #statusLed {
+      outline: 4px solid rgba(255, 111, 145, .12);
+    }
+
+    #statusLed.led-connected {
+      outline-color: rgba(83, 224, 161, .15);
+    }
+
+    #statusLed.led-connecting {
+      outline-color: rgba(255, 193, 92, .16);
     }
 
     /* =========================================================================
@@ -70,9 +262,10 @@
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: #1f2b3e;
+      background: linear-gradient(90deg, var(--actuator-color, #42e2d0) 0%, rgba(129, 151, 191, .28) 72%);
       outline: none;
       cursor: pointer;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, .45), 0 0 12px var(--actuator-glow, rgba(66, 226, 208, .12));
     }
     input[type="range"].actuator-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -80,21 +273,21 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #0b0f17;
-      box-shadow: 0 0 10px rgba(0, 212, 255, 0.45);
+      background: var(--actuator-color, var(--accent));
+      border: 2px solid #131a2b;
+      box-shadow: 0 0 0 4px var(--actuator-glow, rgba(66, 226, 208, .16)), 0 0 14px var(--actuator-glow, rgba(66, 226, 208, .24));
       transition: transform 0.12s ease;
     }
     input[type="range"].actuator-slider::-webkit-slider-thumb:hover {
       transform: scale(1.15);
-      background: var(--accent-hover);
+      background: var(--actuator-color, var(--accent-hover));
     }
     input[type="range"].actuator-slider::-moz-range-thumb {
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #0b0f17;
+      background: var(--actuator-color, var(--accent));
+      border: 2px solid #131a2b;
       cursor: pointer;
     }
 
@@ -134,6 +327,127 @@
       user-select: none;
       filter: grayscale(35%);
     }
+
+    #actuatorsGrid > div {
+      --actuator-color: #52dfcf;
+      --actuator-glow: rgba(82, 223, 207, .16);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--actuator-color) 36%, transparent) !important;
+      background:
+        radial-gradient(circle at 100% 0, var(--actuator-glow), transparent 48%),
+        linear-gradient(145deg, rgba(28, 37, 59, .98), rgba(17, 25, 42, .98)) !important;
+      box-shadow: 0 12px 26px rgba(2, 6, 18, .23), inset 0 1px rgba(255, 255, 255, .045);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    #actuatorsGrid > div:hover {
+      transform: translateY(-3px);
+      border-color: var(--actuator-color) !important;
+      box-shadow: 0 18px 32px rgba(2, 6, 18, .34), 0 0 20px var(--actuator-glow);
+    }
+
+    #actuatorsGrid > div:nth-child(6n + 1) {
+      --actuator-color: #48dfca;
+      --actuator-glow: rgba(72, 223, 202, .18);
+    }
+
+    #actuatorsGrid > div:nth-child(6n + 2) {
+      --actuator-color: #ffb65f;
+      --actuator-glow: rgba(255, 182, 95, .18);
+    }
+
+    #actuatorsGrid > div:nth-child(6n + 3) {
+      --actuator-color: #a98cff;
+      --actuator-glow: rgba(169, 140, 255, .19);
+    }
+
+    #actuatorsGrid > div:nth-child(6n + 4) {
+      --actuator-color: #69b8ff;
+      --actuator-glow: rgba(105, 184, 255, .18);
+    }
+
+    #actuatorsGrid > div:nth-child(6n + 5) {
+      --actuator-color: #ff83b4;
+      --actuator-glow: rgba(255, 131, 180, .18);
+    }
+
+    #actuatorsGrid > div:nth-child(6n + 6) {
+      --actuator-color: #c0e76a;
+      --actuator-glow: rgba(192, 231, 106, .17);
+    }
+
+    #actuatorsGrid [id^="badge-"] {
+      border-color: color-mix(in srgb, var(--actuator-color) 48%, transparent) !important;
+      background: color-mix(in srgb, var(--actuator-color) 14%, transparent) !important;
+      color: var(--actuator-color) !important;
+      box-shadow: 0 0 14px var(--actuator-glow);
+    }
+
+    #actuatorsGrid .btn-fine {
+      border-color: color-mix(in srgb, var(--actuator-color) 38%, #34405a) !important;
+      background: color-mix(in srgb, var(--actuator-color) 10%, #1a2437) !important;
+      color: #e7edf8 !important;
+    }
+
+    #actuatorsGrid .btn-fine:hover {
+      border-color: var(--actuator-color) !important;
+      background: color-mix(in srgb, var(--actuator-color) 23%, #1a2437) !important;
+      box-shadow: 0 0 16px var(--actuator-glow);
+    }
+
+    #btnHome {
+      background: linear-gradient(120deg, rgba(34, 145, 133, .3), rgba(27, 105, 154, .32)) !important;
+      border-color: rgba(72, 223, 202, .58) !important;
+      color: #8bf2e4 !important;
+      box-shadow: 0 7px 18px rgba(29, 167, 153, .15);
+    }
+
+    #btnHome:hover {
+      background: linear-gradient(120deg, rgba(34, 145, 133, .48), rgba(27, 105, 154, .48)) !important;
+      box-shadow: 0 10px 25px rgba(29, 167, 153, .25);
+    }
+
+    #btnReset {
+      background: linear-gradient(120deg, rgba(172, 49, 88, .3), rgba(135, 57, 134, .27)) !important;
+      border-color: rgba(255, 111, 145, .56) !important;
+      color: #ffafc0 !important;
+      box-shadow: 0 7px 18px rgba(215, 72, 119, .13);
+    }
+
+    #btnReset:hover {
+      background: linear-gradient(120deg, rgba(172, 49, 88, .5), rgba(135, 57, 134, .45)) !important;
+      box-shadow: 0 10px 25px rgba(215, 72, 119, .24);
+    }
+
+    #consoleLog {
+      border-color: rgba(255, 173, 102, .3);
+      background:
+        radial-gradient(ellipse at 100% 0, rgba(255, 173, 102, .09), transparent 45%),
+        linear-gradient(135deg, #0d1424, #17182b);
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, .32);
+    }
+
+    #btnClearLog {
+      border: 1px solid rgba(255, 173, 102, .32);
+      background: rgba(151, 89, 39, .2);
+      color: #ffd09f;
+    }
+
+    #btnClearLog:hover {
+      background: rgba(151, 89, 39, .36);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen p-3 sm:p-6">
@@ -153,6 +467,11 @@
         <p class="text-xs sm:text-sm mt-0.5" style="color: var(--text-muted);">
           Interfaz WebSocket para ESP32 en modo Access Point &bull; Rango por actuador: 0&deg; a 300&deg;
         </p>
+        <div class="control-metrics" aria-label="Características principales">
+          <span>6 ejes</span>
+          <span>WebSocket</span>
+          <span>0°–300°</span>
+        </div>
       </div>
 
       <!-- Interruptor de Modo Simulación (para probar sin ESP32 físico) -->
