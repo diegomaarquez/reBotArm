@@ -65,8 +65,15 @@ Este sitio amplía el reporte técnico del reBot-DevArm rediseñado: arquitectur
 		<span class="site-project-navigation__description">Alimentación, drivers, cinemática, perfiles de movimiento y limitaciones de seguridad.</span>
 		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
 	</a>
-	<a href="{{ '/dum-e-presentacion/' | relative_url }}">
+	<a href="{{ '/dum-e-pcb-potencia/' | relative_url }}">
 		<span class="site-project-navigation__number">07</span>
+		<span class="site-project-navigation__category">PCB · POTENCIA</span>
+		<strong>PCB de potencia</strong>
+		<span class="site-project-navigation__description">Diagrama eléctrico, mapa de pistas y modelo 3D de la etapa de alimentación y control.</span>
+		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
+	</a>
+	<a href="{{ '/dum-e-presentacion/' | relative_url }}">
+		<span class="site-project-navigation__number">08</span>
 		<span class="site-project-navigation__category">DOCUMENTACIÓN</span>
 		<strong>Presentación</strong>
 		<span class="site-project-navigation__description">Consulta la presentación de D.U.M-E o descarga el archivo PowerPoint.</span>

@@ -2,7 +2,7 @@
 layout: default
 title: Presentación
 parent: D.U.M-E
-nav_order: 7
+nav_order: 8
 ---
 
 # Presentación del proyecto
@@ -33,4 +33,5 @@ El visor de Microsoft Office muestra una copia preparada sin las fuentes incrust
 - [Materiales, fabricación y BOM](dum-e-materiales-seguridad.md)
 - [Diseño CAD y ensamble](dum-e-diseno-ensamble.md)
 - [Control y seguridad](dum-e-control-seguridad.md)
+- [PCB de potencia](dum-e-pcb-potencia.md)
 - [Inicio de D.U.M-E](index.md)

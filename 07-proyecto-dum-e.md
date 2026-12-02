@@ -63,5 +63,6 @@ Las páginas de [cálculos y actuadores](dum-e-calculos-actuadores.md), [verific
 - [Materiales, fabricación y BOM](dum-e-materiales-seguridad.md)
 - [Diseño CAD y ensamble](dum-e-diseno-ensamble.md)
 - [Control y seguridad](dum-e-control-seguridad.md)
+- [PCB de potencia](dum-e-pcb-potencia.md)
 - [Presentación](dum-e-presentacion.md)
 - [Inicio de D.U.M-E](index.md)

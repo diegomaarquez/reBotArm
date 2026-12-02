@@ -58,4 +58,5 @@ La fuerza teórica del husillo T8 calculada en el reporte no aplica al tornillo 
 - [Verificación estructural y gripper](dum-e-verificacion-estructural.md)
 - [Materiales, fabricación y BOM](dum-e-materiales-seguridad.md)
 - [Diseño CAD y ensamble](dum-e-diseno-ensamble.md)
+- [PCB de potencia](dum-e-pcb-potencia.md)
 - [Inicio de D.U.M-E](index.md)
