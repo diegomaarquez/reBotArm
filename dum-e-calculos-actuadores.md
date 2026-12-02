@@ -94,7 +94,7 @@ D_primitivo = (Z · p) / π
 | Joint 3 — Codo | NEMA 17 instalado + planetaria 10:1 | 20T → 50T y 20T → 54T | 67,5:1 | ≈23–26 N·m | ≈25,89 N·m |
 | Joint 4 — Pitch | NEMA 17 instalado + planetaria 10:1 | 20T → 50T o 90T | 25:1–45:1 | ≈10–16,2 N·m | ≈8,3 N·m |
 | Joint 5 — Yaw | [RDS5180, clase 80 kgf·cm](https://uelectronics.com/wp-content/uploads/2025/12/RDS5180-80Kg-Datasheet.pdf) | Acople directo | 1:1 | ≈7,85 N·m (conversión nominal) | ≈8,3 N·m en el reporte |
-| Joint 6 — Roll | DS3218, clase 40 kgf·cm | Acople directo y rodamiento frontal | 1:1 | ≈3,92 N·m (conversión nominal) | ≈2,2 N·m en el reporte |
+| Joint 6 — Roll | DS3240, clase 40 kgf·cm | Acople directo y rodamiento frontal | 1:1 | ≈3,92 N·m (conversión nominal) | ≈2,2 N·m en el reporte |
 | Gripper | [DS3218, clase 20 kgf·cm](https://uelectronics.com/wp-content/uploads/2025/12/Datasheet-DS3218-20Kg.pdf) | Tornillo impreso con elemento dentado; mueve tres garras | No documentada | Servo: ≈1,96 N·m nominal; fuerza de agarre no calculada | Requiere medición |
 
 La configuración final confirmada usa tres NEMA 17 para Base, Codo y Pitch, un NEMA 34 para Hombro y los servos listados para Yaw, Roll y el gripper. La BOM del reporte indicaba cuatro NEMA 17; se toma la configuración final del prototipo por encima de ese conteo preliminar. El husillo T8 del reporte se sustituyó por el tornillo impreso del gripper.

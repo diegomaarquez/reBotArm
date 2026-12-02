@@ -41,7 +41,7 @@ Montar el eje inoxidable de Ø8 mm en el extremo superior del eslabón 1 de 264,
 
 1. Instalar el NEMA 17 sobre el antebrazo para mover el bloque Joint 4 Pitch mediante banda y eje Ø8 mm con rodamientos 608ZZ.
 2. Montar la horquilla Joint 5 Yaw con eje vertical Ø8 mm y dos rodamientos 608ZZ en tándem dentro del bloque Pitch; accionar con el servo RDS5180 de clase 80 kgf·cm.
-3. Fijar el DS3218 de clase 40 kgf·cm al frente de la horquilla para el giro Roll. Apoyar la espiga frontal de la base del gripper en un rodamiento 608ZZ para reducir la carga radial sobre el eje del servo.
+3. Fijar el DS3240 de clase 40 kgf·cm al frente de la horquilla para el giro Roll. Apoyar la espiga frontal de la base del gripper en un rodamiento 608ZZ para reducir la carga radial sobre el eje del servo.
 
 ### 5. Efector final — Gripper
 

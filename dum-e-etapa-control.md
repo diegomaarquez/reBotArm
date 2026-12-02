@@ -41,7 +41,7 @@ La etapa de control recibe alimentación lógica separada de las fuentes de pote
 | DualMCU → DRV8825 | STEP y DIR |
 | DualMCU → DRV8825 | EN/Habilitación |
 | DualMCU → RDS5180 | Señal PWM de Yaw |
-| DualMCU → DS3218 | Señales PWM de Roll y gripper |
+| DualMCU → DS3240 / DS3218 | Señales PWM de Roll y gripper |
 | Fuente o interfaz → DualMCU | Alimentación lógica y puesta a cero |
 
 Los niveles eléctricos deben coincidir con las entradas aceptadas por los controladores y servomotores. Si la salida lógica no tiene el nivel adecuado, debe usarse aislamiento o acondicionamiento antes de conectar el sistema.
@@ -66,7 +66,7 @@ El DualMCU genera las señales de control del driver del NEMA 34. La potencia de
 ### Servomotores
 
 - RDS5180 de 80 kgf·cm para Yaw: alimentación de 5 V desde el step-down del canal 1 de la fuente 1 y señal PWM del DualMCU.
-- DS3218 de 40 kgf·cm para Roll: alimentación compartida de 5 V desde el step-down del canal 2.
+- DS3240 de 40 kgf·cm para Roll: alimentación compartida de 5 V desde el step-down del canal 2.
 - DS3218 de 20 kgf·cm para gripper: alimentación compartida de 5 V desde el mismo step-down del canal 2 y señal PWM independiente.
 
 Los cables de señal, alimentación y GND deben mantenerse cortos y con suficiente sección para las corrientes pico. No alimentar servomotores directamente desde los pines GPIO del DualMCU.

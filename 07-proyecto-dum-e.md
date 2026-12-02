@@ -27,12 +27,12 @@ La referencia comercial indicada en el reporte tiene una carga nominal de 1,5 kg
 | Joint 3 — Codo / Pitch | Giro del antebrazo (L2) con transmisión síncrona de doble etapa concéntrica a través del eje del hombro. |
 | Joint 4 — Muñeca / Pitch | Cabeceo del bloque terminal, accionado por banda desde la raíz del antebrazo. |
 | Joint 5 — Muñeca / Yaw | Giro transversal del efector mediante un servomotor RDS5180 de clase 80 kgf·cm montado en horquilla. |
-| Joint 6 — Efector / Roll | Giro axial de la herramienta mediante un DS3218 de clase 40 kgf·cm y apoyo en rodamiento frontal. |
+| Joint 6 — Efector / Roll | Giro axial de la herramienta mediante un DS3240 de clase 40 kgf·cm y apoyo en rodamiento frontal. |
 | Gripper | Tres garras accionadas por un tornillo impreso en 3D, con un elemento dentado en la entrada. Un DS3218 de clase 20 kgf·cm gira el tornillo, que convierte el giro del servo en movimiento de las garras. |
 
 ## Actuadores instalados
 
-La configuración final indicada para los motores paso a paso es de **tres NEMA 17**: base (Joint 1), codo (Joint 3) y muñeca Pitch (Joint 4); y **un NEMA 34** para el hombro (Joint 2). Esta configuración sustituye el conteo preliminar de cuatro NEMA 17 incluido en la BOM del reporte. La muñeca usa un RDS5180 de 80 kgf·cm para Yaw y un DS3218 de 40 kgf·cm para Roll; el gripper usa un DS3218 de 20 kgf·cm.
+La configuración final indicada para los motores paso a paso es de **tres NEMA 17**: base (Joint 1), codo (Joint 3) y muñeca Pitch (Joint 4); y **un NEMA 34** para el hombro (Joint 2). Esta configuración sustituye el conteo preliminar de cuatro NEMA 17 incluido en la BOM del reporte. La muñeca usa un RDS5180 de 80 kgf·cm para Yaw y un DS3240 de 40 kgf·cm para Roll; el gripper usa un DS3218 de 20 kgf·cm.
 
 ## Dimensiones nominales
 

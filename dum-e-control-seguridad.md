@@ -19,13 +19,13 @@ Arquitectura real de alimentación y control:
 | Subsistema | Configuración instalada |
 |---|---|
 | Motores paso a paso | NEMA 34 para hombro y tres NEMA 17 para base, codo y Pitch. |
-| Fuente 1 — 12 V, 50 A, 3 canales | Canal 1 alimenta el step-down del RDS5180 de 80 kgf·cm. Canal 2 alimenta el step-down que distribuye 5 V a los DS3218 de 40 y 20 kgf·cm. Canal 3 alimenta el step-up de 12 V a 24 V del NEMA 34. |
+| Fuente 1 — 12 V, 50 A, 3 canales | Canal 1 alimenta el step-down del RDS5180 de 80 kgf·cm. Canal 2 alimenta el step-down que distribuye 5 V al DS3240 de 40 kgf·cm y al DS3218 de 20 kgf·cm. Canal 3 alimenta el step-up de 12 V a 24 V del NEMA 34. |
 | Fuente 2 — 12 V, 50 A, 3 canales | Cada canal entrega 12 V directamente a un DRV8825: base, codo o Pitch, alimentando los tres NEMA 17. |
-| Servomotores | RDS5180 (80 kgf·cm) en Yaw, DS3218 (40 kgf·cm) en Roll y DS3218 (20 kgf·cm) para el gripper. |
+| Servomotores | RDS5180 (80 kgf·cm) en Yaw, DS3240 (40 kgf·cm) en Roll y DS3218 (20 kgf·cm) para el gripper. |
 | Controlador maestro | DualMCU ESP32 + RP2040 – UNIT DevLab. Se detalla en [Etapa de control](dum-e-etapa-control.md). |
 | Referencia eléctrica | Mantener las tierras comunes y separaciones adecuadas entre control, servos y potencia según el diseño real. |
 
-**Fuente 1:** el canal 1 sale a 12 V hacia un step-down configurado a 5 V y 3 A; su salida positiva alimenta únicamente el RDS5180 de 80 kgf·cm de Yaw y su negativa comparte GND con el resto del sistema de control. El canal 2 sale a otro step-down de 5 V y 3 A; su salida positiva se divide entre el DS3218 de 40 kgf·cm de Roll y el DS3218 de 20 kgf·cm del gripper. Separar o verificar el consumo pico de ambos servomotores, ya que comparten ese regulador. El canal 3 entrega 12 V al step-up configurado a 24 V; la salida positiva alimenta el NEMA 34 del hombro y la negativa vuelve a la tierra de potencia correspondiente.
+**Fuente 1:** el canal 1 sale a 12 V hacia un step-down configurado a 5 V y 3 A; su salida positiva alimenta únicamente el RDS5180 de 80 kgf·cm de Yaw y su negativa comparte GND con el resto del sistema de control. El canal 2 sale a otro step-down de 5 V y 3 A; su salida positiva se divide entre el DS3240 de 40 kgf·cm de Roll y el DS3218 de 20 kgf·cm del gripper. Separar o verificar el consumo pico de ambos servomotores, ya que comparten ese regulador. El canal 3 entrega 12 V al step-up configurado a 24 V; la salida positiva alimenta el NEMA 34 del hombro y la negativa vuelve a la tierra de potencia correspondiente.
 
 **Fuente 2:** sus tres canales mantienen el suministro de 12 V independiente. El canal 1 va al DRV8825 de la base, el canal 2 al DRV8825 del codo y el canal 3 al DRV8825 del Pitch. Cada conexión debe llevar VMOT/VM y GND al driver del NEMA 17 correspondiente, además de STEP, DIR y habilitación desde el controlador. No conectar las tres fuentes de 12 V o sus canales en paralelo salvo que estén diseñadas y habilitadas para esa operación.
 
@@ -50,11 +50,11 @@ La fuerza teórica del husillo T8 calculada en el reporte no aplica al tornillo 
 
 ## Datos por confirmar antes de una puesta en marcha
 
-- La configuración confirmada usa tres NEMA 17 (base, codo y Pitch), un NEMA 34 (hombro), un RDS5180 en Yaw y dos DS3218 en Roll y gripper.
+- La configuración confirmada usa tres NEMA 17 (base, codo y Pitch), un NEMA 34 (hombro), un RDS5180 en Yaw, un DS3240 en Roll y un DS3218 en el gripper.
 - Verificar el controlador maestro, los pines, los drivers, el cableado y el ajuste de corriente de cada motor.
 - Confirmar que la fuente de 12 V a 24 V mantenga 24 V bajo carga para el NEMA 34.
 - Verificar que el step-down del canal 1 entregue 5 V, 3 A al RDS5180 de Yaw.
-- Verificar que el step-down del canal 2 entregue 5 V, 3 A a la carga conjunta de los DS3218 de Roll y gripper.
+- Verificar que el step-down del canal 2 entregue 5 V, 3 A a la carga conjunta del DS3240 de Roll y el DS3218 del gripper.
 - Definir límites articulares, método de homing, perfiles de velocidad y respuesta ante pérdida de comunicación.
 - Incorporar y probar el paro de emergencia físico y las cubiertas mecánicas.
 - Validar que bandas, poleas, ejes, soportes impresos y gripper soporten las cargas reales.

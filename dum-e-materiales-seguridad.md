@@ -77,7 +77,7 @@ La configuración final indicada para los motores paso a paso es:
 | Joint 3 — Codo | NEMA 17 |
 | Joint 4 — Pitch | NEMA 17 |
 
-Esto aclara el conteo de la BOM preliminar, que indicaba cuatro NEMA 17. Los servos instalados son RDS5180 (80 kgf·cm) para Yaw, DS3218 (40 kgf·cm) para Roll y DS3218 (20 kgf·cm) para accionar el tornillo impreso del gripper. El MG996R y el husillo T8 corresponden a la propuesta original del reporte, no a esta configuración final.
+Esto aclara el conteo de la BOM preliminar, que indicaba cuatro NEMA 17. Los servos instalados son RDS5180 (80 kgf·cm) para Yaw, DS3240 (40 kgf·cm) para Roll y DS3218 (20 kgf·cm) para accionar el tornillo impreso del gripper. El MG996R y el husillo T8 corresponden a la propuesta original del reporte, no a esta configuración final.
 
 ## Navegación del proyecto
 
