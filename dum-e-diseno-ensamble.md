@@ -24,7 +24,7 @@ La longitud exacta de cada banda depende de la geometría CAD y sus diámetros p
 
 ### 1. Base giratoria — Joint 1
 
-Fijar el NEMA 17 con reductor 10:1 a la placa inferior de acrílico; acoplar la tornamesa axial y la placa superior móvil, donde se montan las torres de soporte impresas en PLA.
+Fijar el NEMA 17 con reductor 10:1 a la placa inferior de acrílico; acoplar la base giratoria o rodamiento de mesa y la placa superior móvil, donde se montan las torres de soporte impresas en PLA.
 
 ### 2. Hombro y puente concéntrico — Joint 2
 
@@ -45,7 +45,7 @@ Montar el eje inoxidable de Ø8 mm en el extremo superior del eslabón 1 de 264,
 
 ### 5. Efector final — Gripper
 
-Acoplar el servo MG996R de rotación continua al husillo T8. Montar la tuerca de latón en el carro deslizante y colocar las garras recubiertas con silicona Ecoflex.
+El prototipo utiliza un gripper impreso en 3D en lugar del husillo T8 y el carro con tuerca de latón propuestos en el reporte. Sus ejes se cortaron y tornearon en acero 6065. El reporte no describe el mecanismo ni el actuador final de esta versión, por lo que no se atribuyen al prototipo el MG996R, el husillo o las fuerzas calculadas para ellos.
 
 ## Comprobaciones antes de cerrar el ensamble
 

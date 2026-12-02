@@ -89,13 +89,15 @@ D_primitivo = (Z · p) / π
 
 | Articulación | Actuador reportado | Etapas de transmisión | Relación total | Torque de salida reportado | Torque de diseño |
 |---|---|---|---:|---:|---:|
-| Joint 1 — Base | NEMA 17 + planetaria 10:1 | 20T → 60T (3:1) | 30:1 | ≈12,0 N·m | ≈9–12 N·m |
+| Joint 1 — Base | NEMA 17 instalado + planetaria 10:1 | 20T → 60T (3:1) | 30:1 | ≈12,0 N·m | ≈9–12 N·m |
 | Joint 2 — Hombro | NEMA 34 de alto torque | 24T → 120T (5:1) | 5:1 | ≈20,7–46,4 N·m | ≈46,35 N·m |
-| Joint 3 — Codo | NEMA 17 + planetaria 10:1 | 20T → 50T y 20T → 54T | 67,5:1 | ≈23–26 N·m | ≈25,89 N·m |
-| Joint 4 — Pitch | NEMA 17 + planetaria 10:1 | 20T → 50T o 90T | 25:1–45:1 | ≈10–16,2 N·m | ≈8,3 N·m |
+| Joint 3 — Codo | NEMA 17 instalado + planetaria 10:1 | 20T → 50T y 20T → 54T | 67,5:1 | ≈23–26 N·m | ≈25,89 N·m |
+| Joint 4 — Pitch | NEMA 17 instalado + planetaria 10:1 | 20T → 50T o 90T | 25:1–45:1 | ≈10–16,2 N·m | ≈8,3 N·m |
 | Joint 5 — Yaw | RDS5180, 80 kgf·cm | Acople directo | 1:1 | ≈7,85–8,3 N·m a 7,4 V (reporte) | ≈8,3 N·m |
 | Joint 6 — Roll | DS3240, 40 kgf·cm | Acople directo y rodamiento frontal | 1:1 | ≈3,92 N·m a 7,4 V | ≈2,2 N·m |
-| Gripper | MG996R de rotación continua | Husillo trapezoidal T8, paso 2 mm | Avance lineal | Fuerza teórica >1.200 N | Ver cálculo de pinza |
+| Gripper | Estructura impresa en 3D | Mecanismo y actuador final no especificados | No documentada | No calculable con los datos actuales | Requiere medición |
+
+La configuración final confirmada usa tres NEMA 17 para Base, Codo y Pitch, y un NEMA 34 para Hombro. La BOM del reporte indicaba cuatro NEMA 17; se toma la configuración final del prototipo por encima de ese conteo preliminar. El husillo T8 y su cálculo de fuerza pertenecen a la propuesta original y no describen el gripper impreso instalado.
 
 La estimación de torque del hombro cubre el requisito solo en el extremo superior del rango reportado. El codo también se aproxima al requisito únicamente en la parte alta de su intervalo. Para Joint 5, la conversión de `80 kgf·cm × 0,09807 ≈ 7,85 N·m` no coincide exactamente con el extremo de 8,3 N·m que también consigna la tabla del reporte. Verificar el torque real a 7,4 V con la ficha técnica. Además, el torque máximo de un servo no debe tratarse como torque continuo sin una curva del fabricante y una validación térmica.
 
@@ -105,6 +107,7 @@ La estimación de torque del hombro cubre el requisito solo en el extremo superi
 - Los rangos de torque de los motores paso a paso dependen de velocidad, tensión, corriente, driver, refrigeración y transmisión; verificar la curva torque-velocidad del conjunto final.
 - El torque requerido para Joint 1 no tiene un cálculo reproducible en el reporte porque faltan `I` y `α`.
 - La tabla combina valores nominales de carga, máximos de actuador y reducciones ideales. No se debe concluir que la carga útil está certificada únicamente por comparar esas cifras.
+- Las transmisiones de Base, Codo y Pitch corresponden a los tres NEMA 17 instalados; el NEMA 34 se usa en el Hombro.
 
 ## Navegación del proyecto
 

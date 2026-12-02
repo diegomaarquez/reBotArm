@@ -9,7 +9,7 @@ nav_order: 3
 
 <div class="site-page-intro">
 	<p class="site-eyebrow">ANÁLISIS PRELIMINAR · PLA Y ACERO INOXIDABLE</p>
-	<p class="site-page-lead">El reporte comprueba una sección de soporte, el cortante de un eje y la fuerza teórica del husillo. Son cálculos simplificados que deben contrastarse con el diseño y el prototipo reales.</p>
+	<p class="site-page-lead">El reporte comprueba una sección de soporte y el cortante de un eje. Su cálculo del husillo se conserva como referencia de la propuesta original, pero no aplica al gripper impreso instalado.</p>
 </div>
 
 ## Esfuerzo flector en el soporte de PLA
@@ -51,9 +51,9 @@ A_eje = π · d² / 4
 
 El documento compara este esfuerzo con `τ_y ≈ 215 MPa` para AISI 304. Esta comparación solo cubre cortante simple idealizado del eje; no sustituye la revisión de flexión del eje, apoyos, holguras, rodamientos, fatiga, fijaciones ni concentraciones de carga.
 
-## Fuerza teórica del husillo de la pinza
+## Cálculo del reporte original: no aplicable al gripper fabricado
 
-Para el husillo T8, paso `P = 2 mm = 0,002 m`, eficiencia `η = 0,42` y torque de servo `τ_servo = 0,98 N·m`:
+El reporte original propuso un husillo T8 de paso `P = 2 mm = 0,002 m`, eficiencia `η = 0,42` y torque de servo `τ_servo = 0,98 N·m`. En el prototipo, el husillo se reemplazó por un mecanismo de gripper impreso en 3D; por lo tanto, el cálculo siguiente es solo una referencia del diseño descartado:
 
 ```text
 F_lineal = (2π · η · τ_servo) / P
@@ -65,13 +65,14 @@ F_retención = 2 · μ_s · F_lineal
             ≈ 1.680 N
 ```
 
-El reporte asume un coeficiente de fricción `μ_s ≈ 0,65` para las puntas Ecoflex y consigna una fuerza lineal superior a 1.200 N. Son resultados teóricos, no una medición de agarre. La fuerza disponible real puede ser menor por el torque efectivo del servo, pérdidas del husillo, geometría de garras, deformación del objeto, límite del acople y resistencia de los componentes. No se debe usar esta cifra como carga segura de manipulación sin medirla y validar todos esos elementos.
+El reporte asume un coeficiente de fricción `μ_s ≈ 0,65` para las puntas Ecoflex y consigna una fuerza lineal superior a 1.200 N. Estos valores **no describen ni estiman la fuerza del gripper fabricado**. No usar la cifra como carga segura de manipulación; para el prototipo se debe identificar el accionamiento instalado y medir la fuerza de cierre.
 
 ## Límites de esta verificación
 
 - El modelo de flexión analiza una sola sección y carga puntual; no contiene análisis por elemento finito ni ensayos de carga.
 - La resistencia del PLA depende del proceso de impresión y no es isotrópica. Verificar piezas reales en la orientación y configuración indicadas.
-- El resultado del gripper implica fuerzas potencialmente peligrosas de pellizco. Limitar fuerza y velocidad durante pruebas; usar barreras y paro físico.
+- El cálculo del husillo corresponde a un mecanismo que no se instaló. No permite inferir la fuerza de la pinza impresa.
+- Limitar fuerza y velocidad durante pruebas del gripper actual; mantener manos fuera de las garras y usar barreras y paro físico.
 - No se debe interpretar el margen calculado como una capacidad de carga certificada del manipulador completo.
 
 ## Navegación del proyecto

@@ -14,7 +14,7 @@ nav_order: 1
 
 ## ¿Qué es D.U.M-E?
 
-**D.U.M-E** significa *Dispositivo Universal de Manipulación Experimental*. El reporte lo identifica como un reBot-DevArm (B601) rediseñado para tareas de manipulación y *pick and place*. La cadena cinemática tiene seis articulaciones rotacionales y termina en una pinza accionada por husillo.
+**D.U.M-E** significa *Dispositivo Universal de Manipulación Experimental*. El reporte lo identifica como un reBot-DevArm (B601) rediseñado para tareas de manipulación y *pick and place*. La cadena cinemática tiene seis articulaciones rotacionales y termina en una pinza impresa en 3D; en el prototipo se reemplazó el husillo propuesto inicialmente en el reporte.
 
 La referencia comercial indicada en el reporte tiene una carga nominal de 1,5 kg, masa propia de 4,5 kg y alcance horizontal aproximado de 768 mm. El rediseño busca reducir la masa suspendida: los actuadores principales se reubican hacia la base o la raíz del antebrazo y accionan las articulaciones mediante poleas y bandas síncronas. El reporte estima que la masa móvil de los eslabones se reduce a aproximadamente 1,2 kg; esta cifra requiere confirmarse con el ensamble terminado.
 
@@ -22,13 +22,17 @@ La referencia comercial indicada en el reporte tiene una carga nominal de 1,5 kg
 
 | Articulación | Movimiento y disposición descritos |
 |---|---|
-| Joint 1 — Base / Yaw | Giro horizontal de la torreta sobre un rodamiento axial tipo tornamesa. |
+| Joint 1 — Base / Yaw | Giro horizontal de la torreta sobre una base giratoria o rodamiento de mesa (tipo Lazy Susan). |
 | Joint 2 — Hombro / Pitch | Elevación del eslabón principal (L1), accionada por una reducción desde la base. |
 | Joint 3 — Codo / Pitch | Giro del antebrazo (L2) con transmisión síncrona de doble etapa concéntrica a través del eje del hombro. |
 | Joint 4 — Muñeca / Pitch | Cabeceo del bloque terminal, accionado por banda desde la raíz del antebrazo. |
 | Joint 5 — Muñeca / Yaw | Giro transversal del efector mediante un servomotor montado en horquilla. |
 | Joint 6 — Efector / Roll | Giro axial de la herramienta con servomotor y apoyo en rodamiento frontal. |
-| Gripper | Pinza con sectores dentados, husillo trapezoidal T8 y puntas de silicona Ecoflex. Es el efector, no un séptimo grado de libertad rotacional especificado. |
+| Gripper | Efector final impreso en 3D. Su mecanismo de accionamiento final no está especificado aquí; no se instaló el husillo T8 propuesto en el reporte. |
+
+## Actuadores instalados
+
+La configuración final indicada para los motores paso a paso es de **tres NEMA 17**: base (Joint 1), codo (Joint 3) y muñeca Pitch (Joint 4); y **un NEMA 34** para el hombro (Joint 2). Esta configuración sustituye el conteo preliminar de cuatro NEMA 17 incluido en la BOM del reporte. Las especificaciones de servos para Yaw, Roll y el accionamiento de la pinza deben confirmarse contra el prototipo.
 
 ## Dimensiones nominales
 
@@ -50,7 +54,7 @@ El alcance nominal se obtiene sumando los segmentos reportados: `Ltotal = L1 + L
 
 ## Alcance de los datos
 
-Las páginas de [cálculos y actuadores](dum-e-calculos-actuadores.md), [verificación estructural y gripper](dum-e-verificacion-estructural.md), [manufactura y BOM](dum-e-materiales-seguridad.md), [diseño y ensamble](dum-e-diseno-ensamble.md) y [control y seguridad](dum-e-control-seguridad.md) desarrollan las cifras y procedimientos del reporte. Salvo que se identifiquen explícitamente como pruebas, los valores se presentan como cálculos o especificaciones documentadas, no como prestaciones medidas o certificadas.
+Las páginas de [cálculos y actuadores](dum-e-calculos-actuadores.md), [verificación estructural y gripper](dum-e-verificacion-estructural.md), [manufactura y BOM](dum-e-materiales-seguridad.md), [diseño y ensamble](dum-e-diseno-ensamble.md) y [control y seguridad](dum-e-control-seguridad.md) desarrollan las cifras y procedimientos del reporte. Los cálculos de fuerza del husillo describen únicamente la propuesta original y no aplican a la pinza impresa instalada. Salvo que se identifiquen explícitamente como pruebas, los demás valores se presentan como cálculos o especificaciones documentadas, no como prestaciones medidas o certificadas.
 
 ## Navegación del proyecto
 

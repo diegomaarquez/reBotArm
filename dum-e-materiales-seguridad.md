@@ -9,21 +9,22 @@ nav_order: 4
 
 <div class="site-page-intro">
 	<p class="site-eyebrow">PROYECTO FINAL · MANUFACTURA ADITIVA</p>
-	<p class="site-page-lead">Materiales, parámetros de impresión, tolerancias y lista de componentes consignados en el reporte técnico.</p>
+	<p class="site-page-lead">Materiales y componentes del prototipo final, diferenciados de las especificaciones preliminares y parámetros de fabricación del reporte técnico.</p>
 </div>
 
-## Materiales especificados
+## Materiales del prototipo y del diseño reportado
 
 | Elemento | Especificación reportada | Función |
 |---|---|---|
 | Piezas impresas | PLA: eslabones, bloques de muñeca, horquilla, torres, poleas, carcasas y moldes | Estructura y transmisiones. El reporte destaca su rigidez y baja contracción; sus propiedades impresas dependen de orientación y proceso. |
-| Ejes | Acero inoxidable AISI 304 calibrado, Ø8,0 mm | Pivotes y ejes de transmisión. |
+| Ejes principales | Acero inoxidable AISI 304 calibrado, Ø8,0 mm, según reporte | Pivotes y ejes de transmisión principales. |
+| Ejes del gripper | Acero 6065, cortado y torneado para el prototipo | Ejes mecanizados del efector final; el diámetro no se especificó. |
 | Rodamientos | 608ZZ, 8 × 22 × 7 mm | Soporte de giro; los ejes no deben rozar directamente contra el PLA. |
-| Base | Placas de acrílico cortadas por láser, 6–8 mm, y rodamiento tipo Lazy Susan | Sándwich de base giratoria y apoyo de torres. |
+| Base giratoria | Placas de acrílico cortadas por láser, 6–8 mm, con base giratoria o rodamiento de mesa (tipo Lazy Susan) | Giro de la torreta y apoyo de las torres. |
 | Bandas y poleas | Perfil síncrono GT2/T2.5; poleas de 20T, 24T, 50T, 54T, 60T y 120T | Transmisión entre motores y articulaciones. |
-| Gripper | Husillo trapezoidal T8 de paso 2 mm; silicona Ecoflex moldeada | Cierre de pinza y recubrimiento elastomérico de las puntas. |
+| Gripper | Mecanismo impreso en 3D; se reemplazó el husillo T8 del reporte | Efector final. El material de las puntas y el accionamiento instalado deben confirmarse. |
 
-El principio mecánico indicado es **“ejes fijos, rodamientos rodando”**: el eje inoxidable trabaja como soporte estático o solidario a un bloque, mientras que el movimiento ocurre en las pistas del rodamiento. El reporte describe piezas impresas; la resistencia real del PLA debe verificarse considerando lote, orientación, adhesión entre capas, temperatura y envejecimiento.
+El principio mecánico indicado para los pivotes principales es **“ejes fijos, rodamientos rodando”**: el eje trabaja como soporte estático o solidario a un bloque, mientras que el movimiento ocurre en las pistas del rodamiento. Los ejes del gripper son una excepción: se cortaron y tornearon en acero 6065 para el prototipo. La resistencia real del PLA debe verificarse considerando lote, orientación, adhesión entre capas, temperatura y envejecimiento.
 
 ## Parámetros de impresión y tolerancias CAD
 
@@ -54,14 +55,24 @@ Los tiempos son estimaciones del reporte y dependen de la impresora, el laminado
 | `Base_Gripper_Roll.ipt` y dos garras | PLA, 100 % en espigas | 1 conjunto | 3 h 30 min–5 h |
 | `Molde_Calcetin.ipt` (tapas A y B) | PLA, capa de 0,16 mm | 1 par | 5–7 h |
 | Poleas síncronas 20T, 24T, 50T, 54T, 60T y 120T | PLA, 100 % concéntrico, perfil GT2/T2.5 | 1 kit | ≈45 min c/u; ≈3 h para 120T |
-| Ejes inoxidables | Barra calibrada AISI 304, Ø8 mm | 5 | Comercial |
-| Rodamientos rígidos y tornamesa | 608ZZ y Lazy Susan | 12 + 1 | Comercial |
-| Bandas y husillo | Correas GT2/T2.5 y husillo T8 | 1 kit | Comercial |
+| Ejes principales | Barra calibrada AISI 304, Ø8 mm | 5 según reporte | Comercial |
+| Ejes del gripper | Acero 6065 cortado y torneado | Cantidad y diámetro no especificados | Mecanizados para el prototipo |
+| Rodamientos y base giratoria | Rodamientos 608ZZ y base giratoria/rodamiento de mesa | 12 + 1 según reporte | Comercial |
+| Bandas | Correas GT2/T2.5 | 1 kit | Comercial |
 | Tornillería y fijaciones | Elementos métricos comerciales; medidas y cantidades no detalladas | No especificada | Comercial |
 
-## Actuadores y discrepancia de inventario
+## Actuadores de la configuración final
 
-La tabla de potencia del reporte enumera un NEMA 17 para Joint 1, un NEMA 34 para Joint 2, NEMA 17 para Joints 3 y 4, servos para Joints 5 y 6, y un MG996R para el gripper. Sin embargo, la BOM resume **1 NEMA 34 + 4 NEMA 17 + 3 servos = 8 actuadores**; la enumeración por función describe **1 NEMA 34 + 3 NEMA 17 + 3 servos = 7 actuadores**. Se conserva la discrepancia del documento: confirmar el actuador NEMA 17 adicional, su función, modelo y cantidad antes de cerrar compras o cableado.
+La configuración final indicada para los motores paso a paso es:
+
+| Articulación | Motor instalado |
+|---|---|
+| Joint 1 — Base | NEMA 17 |
+| Joint 2 — Hombro | NEMA 34 |
+| Joint 3 — Codo | NEMA 17 |
+| Joint 4 — Pitch | NEMA 17 |
+
+Esto aclara el conteo de la BOM preliminar, que indicaba cuatro NEMA 17. El reporte también propone servos para Joint 5 y Joint 6 y un MG996R para el gripper, pero el accionamiento final de la pinza impresa no fue especificado; no se considera confirmado el servo MG996R ni el husillo T8.
 
 ## Navegación del proyecto
 
