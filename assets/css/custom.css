@@ -1604,6 +1604,36 @@ body:has(#main-content .robot-arm-gallery) .page-content {
   filter: contrast(1.04);
 }
 
+.pcb-control-gerber-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0 2rem;
+}
+
+.pcb-control-gerber-grid figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.pcb-control-gerber-grid .pcb-diagram-link {
+  margin: 0;
+}
+
+.pcb-control-gerber-grid figcaption {
+  margin-top: .55rem;
+  color: #b8d0df;
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .pcb-control-gerber-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 @media (max-width: 700px) {
   .main-content main > h1 {

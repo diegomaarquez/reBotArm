@@ -16,13 +16,14 @@ nav_order: 7
 	<a href="#plataforma">Plataforma</a>
 	<a href="#distribucion">Distribución de señales</a>
 	<a href="#conexion">Conexión con actuadores</a>
+	<a href="#archivos">Diagrama, Gerber y 3D</a>
 	<a href="#comprobaciones">Comprobaciones</a>
 </nav>
 
 ## Plataforma de control
 {: #plataforma }
 
-El microcontrolador instalado es el **DualMCU ESP32 + RP2040 – UNIT DevLab**. Integra dos plataformas de desarrollo independientes en una sola placa:
+El microcontrolador instalado es el **DualMCU ESP32 + RP2040 – UNIT DevLab**. Integra dos plataformas de desarrollo independientes en una sola placa. Los archivos correspondientes a esta etapa están en `assets/PCB_Control/`.
 
 | Procesador | Uso previsto |
 |---|---|
@@ -70,6 +71,63 @@ El DualMCU genera las señales de control del driver del NEMA 34. La potencia de
 - DS3218 de 20 kgf·cm para gripper: alimentación compartida de 5 V desde el mismo step-down del canal 2 y señal PWM independiente.
 
 Los cables de señal, alimentación y GND deben mantenerse cortos y con suficiente sección para las corrientes pico. No alimentar servomotores directamente desde los pines GPIO del DualMCU.
+
+## Archivos de la PCB de control
+{: #archivos }
+
+### Diagrama eléctrico
+
+El diagrama de la PCB muestra el DualMCU UNIT conectado a bloques de terminales y distribuye las señales hacia los drivers y actuadores. Los terminales reciben las conexiones de control, alimentación y tierra representadas en el esquema.
+
+<a class="pcb-diagram-link" href="{{ '/assets/PCB_Control/Con_Diagrama.jpg' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Diagrama eléctrico de la PCB de control" aria-label="Ver diagrama eléctrico de la PCB de control a tamaño completo">
+	<img src="{{ '/assets/PCB_Control/Con_Diagrama.jpg' | relative_url }}" alt="Diagrama eléctrico de la PCB de control para el DualMCU" loading="lazy">
+</a>
+
+### Vista Gerber
+
+El diseño contiene dos caras de cobre. Las vistas siguientes permiten revisar la distribución física de pistas y componentes antes del montaje.
+
+<div class="pcb-control-gerber-grid">
+	<figure>
+		<a class="pcb-diagram-link" href="{{ '/assets/PCB_Control/Con_Cara_Superior.jpg' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Cara superior — vista Gerber de la PCB de control" aria-label="Ver cara superior de la PCB de control">
+			<img src="{{ '/assets/PCB_Control/Con_Cara_Superior.jpg' | relative_url }}" alt="Cara superior y distribución de pistas de la PCB de control" loading="lazy">
+		</a>
+		<figcaption>Cara superior</figcaption>
+	</figure>
+	<figure>
+		<a class="pcb-diagram-link" href="{{ '/assets/PCB_Control/Con_Cara_Inferior.jpg' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Cara inferior — vista Gerber de la PCB de control" aria-label="Ver cara inferior de la PCB de control">
+			<img src="{{ '/assets/PCB_Control/Con_Cara_Inferior.jpg' | relative_url }}" alt="Cara inferior y distribución de pistas de la PCB de control" loading="lazy">
+		</a>
+		<figcaption>Cara inferior</figcaption>
+	</figure>
+</div>
+
+Las vistas representan el diseño terminado de las caras de cobre, no una fabricación certificada. Deben contrastarse con el diagrama eléctrico y las asignaciones reales de pines antes de soldar componentes o aplicar potencia.
+
+### Modelo 3D
+
+<section class="pcb-stl-viewer" data-stl-viewer data-model-url="{{ '/assets/PCB_Control/Con_3d.glb' | relative_url }}" aria-label="Visor interactivo de la PCB de control">
+	<div class="pcb-stl-viewer__viewport">
+		<canvas class="pcb-stl-viewer__canvas" aria-label="Modelo 3D de la PCB de control" role="img"></canvas>
+		<p class="pcb-stl-viewer__status" data-viewer-status aria-live="polite">Cargando el modelo 3D...</p>
+	</div>
+	<div class="pcb-stl-viewer__controls" role="group" aria-label="Controles del modelo 3D">
+		<button type="button" data-viewer-action="zoom-out" aria-label="Alejar" title="Alejar">−</button>
+		<button type="button" data-viewer-action="zoom-in" aria-label="Acercar" title="Acercar">+</button>
+		<button type="button" data-viewer-action="reset" aria-label="Restablecer vista" title="Restablecer vista">Restablecer vista</button>
+		<a class="pcb-stl-viewer__download" href="{{ '/assets/PCB_Control/Con_3d.glb' | relative_url }}" download>Descargar GLB</a>
+	</div>
+</section>
+
+<script type="importmap">
+	{
+		"imports": {
+			"three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+			"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+		}
+	}
+</script>
+<script type="module" src="{{ '/assets/js/pcb-stl-viewer.js' | relative_url }}?v=5"></script>
 
 ## Comprobaciones antes de operar
 {: #comprobaciones }
