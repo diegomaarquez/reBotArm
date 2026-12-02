@@ -9,42 +9,55 @@ nav_order: 1
 
 <div class="site-page-intro">
 	<p class="site-eyebrow">PROYECTO FINAL · INTEGRACIÓN MECATRÓNICA</p>
-	<p class="site-page-lead">Diseño de un brazo robótico articulado de 6 grados de libertad con actuadores reubicados y transmisión por poleas síncronas.</p>
+	<p class="site-page-lead">Rediseño de un manipulador antropomórfico en serie de seis grados de libertad, con transmisión por bandas, piezas impresas en PLA y elementos comerciales.</p>
 </div>
 
 ## ¿Qué es D.U.M-E?
 
-**D.U.M-E** significa *Dispositivo Universal de Manipulación Experimental*. La propuesta desarrolla un brazo robótico antropomórfico de seis grados de libertad para tareas de manipulación y *pick and place*.
+**D.U.M-E** significa *Dispositivo Universal de Manipulación Experimental*. El reporte lo identifica como un reBot-DevArm (B601) rediseñado para tareas de manipulación y *pick and place*. La cadena cinemática tiene seis articulaciones rotacionales y termina en una pinza accionada por husillo.
 
-El rediseño responde a una limitación de la actuación directa: montar motores pesados en los eslabones aumenta la inercia y el torque que debe soportar el hombro. La propuesta traslada los actuadores principales hacia la base y transmite el movimiento a las articulaciones mediante poleas y correas síncronas. Así se busca reducir la masa móvil y aprovechar los motores y reductores disponibles.
+La referencia comercial indicada en el reporte tiene una carga nominal de 1,5 kg, masa propia de 4,5 kg y alcance horizontal aproximado de 768 mm. El rediseño busca reducir la masa suspendida: los actuadores principales se reubican hacia la base o la raíz del antebrazo y accionan las articulaciones mediante poleas y bandas síncronas. El reporte estima que la masa móvil de los eslabones se reduce a aproximadamente 1,2 kg; esta cifra requiere confirmarse con el ensamble terminado.
 
-## Arquitectura del sistema
+## Cadena cinemática
 
-- **Estructura:** base y eslabones articulados; el alcance horizontal planteado es de aproximadamente 0,77 m.
-- **Actuación:** motores paso a paso NEMA 34 para la base y el hombro, y motores NEMA 17 con reductores planetarios para otras articulaciones.
-- **Transmisión:** reductores existentes de 10:1 combinados con etapas por correas síncronas. Las relaciones adicionales descritas varían según la articulación.
-- **Control:** consignas Step/Dir, trayectorias coordinadas, homing y límites de movimiento gestionados por software.
-- **Carga útil:** la presentación plantea 1,5 kg como carga nominal de operación y hasta 5 kg como capacidad estructural por evaluar; no son capacidades experimentales certificadas.
+| Articulación | Movimiento y disposición descritos |
+|---|---|
+| Joint 1 — Base / Yaw | Giro horizontal de la torreta sobre un rodamiento axial tipo tornamesa. |
+| Joint 2 — Hombro / Pitch | Elevación del eslabón principal (L1), accionada por una reducción desde la base. |
+| Joint 3 — Codo / Pitch | Giro del antebrazo (L2) con transmisión síncrona de doble etapa concéntrica a través del eje del hombro. |
+| Joint 4 — Muñeca / Pitch | Cabeceo del bloque terminal, accionado por banda desde la raíz del antebrazo. |
+| Joint 5 — Muñeca / Yaw | Giro transversal del efector mediante un servomotor montado en horquilla. |
+| Joint 6 — Efector / Roll | Giro axial de la herramienta con servomotor y apoyo en rodamiento frontal. |
+| Gripper | Pinza con sectores dentados, husillo trapezoidal T8 y puntas de silicona Ecoflex. Es el efector, no un séptimo grado de libertad rotacional especificado. |
 
-## Parámetros de diseño
+## Dimensiones nominales
 
-Las cifras siguientes son las estimaciones y objetivos consignados en la presentación. Deben confirmarse mediante cálculos, selección final de componentes y ensayos del prototipo.
+| Segmento | Símbolo | Longitud nominal | Descripción |
+|---|---:|---:|---|
+| Brazo principal | L1 | 264,08 mm | Viga de PLA; cabeza inferior de Ø50 mm y superior de Ø40 mm. |
+| Antebrazo | L2 | 242,60 mm | Soporta la polea de codo de 54 dientes, la cuna del motor Pitch y la horquilla frontal. |
+| Muñeca y gripper | L3 + L4 | 261,70 mm | Bloques de Pitch/Yaw, servo Roll y mecanismo de pinza. |
+| Alcance horizontal total | Ltotal | 768,38 mm (≈0,77 m) | Distancia desde el eje del hombro hasta la punta de agarre. |
 
-| Parámetro | Valor planteado |
-|---|---:|
-| Grados de libertad | 6 |
-| Factor de seguridad de diseño | 3 |
-| Carga nominal prevista | 1,5 kg |
-| Capacidad estructural objetivo | Hasta 5 kg |
-| Alcance horizontal aproximado | 0,77 m |
-| Eslabón hombro-codo | 264 mm |
-| Eslabón codo-muñeca | 242 mm |
-| Masa móvil estimada | Aproximadamente 1,2 kg |
+El alcance nominal se obtiene sumando los segmentos reportados: `Ltotal = L1 + L2 + (L3 + L4) = 264,08 + 242,60 + 261,70 = 768,38 mm`. Es una dimensión geométrica reportada; el alcance útil depende de límites articulares, interferencias y herramienta instalada.
 
-La presentación compara una configuración de motores colgados con otra de motores en la base y bandas. En esa comparación, el torque estimado del hombro pasa de 59,5 N·m a 46,4 N·m con FS=3. Son valores de diseño reportados, no resultados de una prueba física.
+## Criterios de rediseño
+
+1. **Reubicar masa inerte:** mover actuadores pesados hacia la base o la raíz del antebrazo para reducir inercia y momento gravitacional sobre los eslabones.
+2. **Usar transmisiones síncronas:** combinar poleas dentadas, bandas y ejes concéntricos manteniendo la geometría de transmisión durante la articulación del hombro.
+3. **Fabricar con impresión 3D y componentes comerciales:** imprimir estructura y poleas en PLA e integrar ejes inoxidables, rodamientos y tornillería.
+4. **Controlar carrera por firmware:** el reporte plantea no usar topes rígidos para evitar impactos que puedan fracturar piezas impresas; por eso depende de límites por software, que no sustituyen un paro físico de emergencia.
+
+## Alcance de los datos
+
+Las páginas de [cálculos y actuadores](dum-e-calculos-actuadores.md), [verificación estructural y gripper](dum-e-verificacion-estructural.md), [manufactura y BOM](dum-e-materiales-seguridad.md), [diseño y ensamble](dum-e-diseno-ensamble.md) y [control y seguridad](dum-e-control-seguridad.md) desarrollan las cifras y procedimientos del reporte. Salvo que se identifiquen explícitamente como pruebas, los valores se presentan como cálculos o especificaciones documentadas, no como prestaciones medidas o certificadas.
 
 ## Navegación del proyecto
 
-- [Materiales y seguridad](dum-e-materiales-seguridad.md)
+- [Cálculos y actuadores](dum-e-calculos-actuadores.md)
+- [Verificación estructural y gripper](dum-e-verificacion-estructural.md)
+- [Materiales, fabricación y BOM](dum-e-materiales-seguridad.md)
+- [Diseño CAD y ensamble](dum-e-diseno-ensamble.md)
+- [Control y seguridad](dum-e-control-seguridad.md)
 - [Presentación](dum-e-presentacion.md)
 - [Inicio de D.U.M-E](index.md)
