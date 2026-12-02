@@ -152,6 +152,16 @@ Los archivos corresponden al diseño fabricado y pueden requerir ajustes de tole
 	<p>Esta página describe la función reportada de cada pieza, pero no reemplaza planos acotados, tolerancias del ajuste, orientación de impresión ni parámetros de laminado.</p>
 </div>
 
+<script type="importmap">
+	{
+		"imports": {
+			"three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+			"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+		}
+	}
+</script>
+<script type="module" src="{{ '/assets/js/pcb-stl-viewer.js' | relative_url }}?v=6"></script>
+
 ## Navegación del proyecto
 
 - [Diseño y ensamble](dum-e-diseno-ensamble.md)
