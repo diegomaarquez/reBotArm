@@ -18,13 +18,13 @@ nav_order: 4
 |---|---|---|
 | Piezas impresas | PLA: eslabones, bloques de muñeca, horquilla, torres, poleas, carcasas y moldes | Estructura y transmisiones. El reporte destaca su rigidez y baja contracción; sus propiedades impresas dependen de orientación y proceso. |
 | Ejes principales | Acero inoxidable AISI 304 calibrado, Ø8,0 mm, según reporte | Pivotes y ejes de transmisión principales. |
-| Ejes del gripper | Acero 6065, cortado y torneado para el prototipo | Ejes mecanizados del efector final; el diámetro no se especificó. |
+| Ejes del gripper | Tres ejes de acero 6065, cortados y torneados; Ø8 mm | Ejes mecanizados del efector final. |
 | Rodamientos | 608ZZ, 8 × 22 × 7 mm | Soporte de giro; los ejes no deben rozar directamente contra el PLA. |
 | Base giratoria | Placas de acrílico cortadas por láser, 6–8 mm, con base giratoria o rodamiento de mesa (tipo Lazy Susan) | Giro de la torreta y apoyo de las torres. |
 | Bandas y poleas | Perfil síncrono GT2/T2.5; poleas de 20T, 24T, 50T, 54T, 60T y 120T | Transmisión entre motores y articulaciones. |
-| Gripper | Mecanismo impreso en 3D; se reemplazó el husillo T8 del reporte | Efector final. El material de las puntas y el accionamiento instalado deben confirmarse. |
+| Gripper | Tornillo impreso en 3D con elemento dentado en la entrada; acciona tres garras | Un servo DS3218 de clase 20 kgf·cm gira el tornillo para abrir y cerrar las garras. |
 
-El principio mecánico indicado para los pivotes principales es **“ejes fijos, rodamientos rodando”**: el eje trabaja como soporte estático o solidario a un bloque, mientras que el movimiento ocurre en las pistas del rodamiento. Los ejes del gripper son una excepción: se cortaron y tornearon en acero 6065 para el prototipo. La resistencia real del PLA debe verificarse considerando lote, orientación, adhesión entre capas, temperatura y envejecimiento.
+El principio mecánico indicado para los pivotes principales es **“ejes fijos, rodamientos rodando”**: el eje trabaja como soporte estático o solidario a un bloque, mientras que el movimiento ocurre en las pistas del rodamiento. Los tres ejes del gripper son de acero 6065, Ø8 mm, cortados y torneados para el prototipo. La resistencia real del PLA debe verificarse considerando lote, orientación, adhesión entre capas, temperatura y envejecimiento.
 
 ## Parámetros de impresión y tolerancias CAD
 
@@ -52,11 +52,12 @@ Los tiempos son estimaciones del reporte y dependen de la impresora, el laminado
 | `Eslabon_2_Antebrazo.ipt` (242,60 mm) | PLA, 6–8 paredes, 50 % Gyroid | 1 | 7–9 h |
 | `Muneca_Joint4_Pitch.ipt` con polea 50T | PLA, 100 % concéntrico | 1 | 2 h 30 min–3 h 30 min |
 | `Muneca_Joint5_Yaw.ipt` (horquilla C) | PLA, 8 paredes, 60 % Gyroid | 1 | 3–4 h |
-| `Base_Gripper_Roll.ipt` y dos garras | PLA, 100 % en espigas | 1 conjunto | 3 h 30 min–5 h |
+| `Base_Gripper_Roll.ipt` y dos garras | PLA, 100 % en espigas, según CAD del reporte | 1 conjunto original | 3 h 30 min–5 h |
+| Tornillo impreso y conjunto de tres garras | Mecanismo impreso en 3D del prototipo final | 1 conjunto | Tiempo de impresión no especificado |
 | `Molde_Calcetin.ipt` (tapas A y B) | PLA, capa de 0,16 mm | 1 par | 5–7 h |
 | Poleas síncronas 20T, 24T, 50T, 54T, 60T y 120T | PLA, 100 % concéntrico, perfil GT2/T2.5 | 1 kit | ≈45 min c/u; ≈3 h para 120T |
 | Ejes principales | Barra calibrada AISI 304, Ø8 mm | 5 según reporte | Comercial |
-| Ejes del gripper | Acero 6065 cortado y torneado | Cantidad y diámetro no especificados | Mecanizados para el prototipo |
+| Ejes del gripper | Acero 6065 cortado y torneado, Ø8 mm | 3 | Mecanizados para el prototipo |
 | Rodamientos y base giratoria | Rodamientos 608ZZ y base giratoria/rodamiento de mesa | 12 + 1 según reporte | Comercial |
 | Bandas | Correas GT2/T2.5 | 1 kit | Comercial |
 | Tornillería y fijaciones | Elementos métricos comerciales; medidas y cantidades no detalladas | No especificada | Comercial |
@@ -72,7 +73,7 @@ La configuración final indicada para los motores paso a paso es:
 | Joint 3 — Codo | NEMA 17 |
 | Joint 4 — Pitch | NEMA 17 |
 
-Esto aclara el conteo de la BOM preliminar, que indicaba cuatro NEMA 17. El reporte también propone servos para Joint 5 y Joint 6 y un MG996R para el gripper, pero el accionamiento final de la pinza impresa no fue especificado; no se considera confirmado el servo MG996R ni el husillo T8.
+Esto aclara el conteo de la BOM preliminar, que indicaba cuatro NEMA 17. Los servos instalados son RDS5180 (80 kgf·cm) para Yaw, DS3218 (40 kgf·cm) para Roll y DS3218 (20 kgf·cm) para accionar el tornillo impreso del gripper. El MG996R y el husillo T8 corresponden a la propuesta original del reporte, no a esta configuración final.
 
 ## Navegación del proyecto
 

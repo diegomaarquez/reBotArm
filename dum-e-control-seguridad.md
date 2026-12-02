@@ -20,7 +20,7 @@ El reporte propone la siguiente arquitectura; no fija todos los modelos ni pará
 |---|---|
 | Motores paso a paso | Drivers independientes, con ejemplos DM542/DM860 para NEMA 34 y TB6600/TMC2209 para NEMA 17. |
 | Fuente de motores | Fuente conmutada de 24–36 V DC; ajustar el límite de corriente por fase al motor y driver seleccionados. |
-| Servomotores | El reporte propone un regulador reductor dedicado de 7,4 V y 5–8 A para muñeca y gripper; confirmar configuración instalada. |
+| Servomotores | RDS5180 (80 kgf·cm) en Yaw, DS3218 (40 kgf·cm) en Roll y DS3218 (20 kgf·cm) para el gripper; verificar tensión y corriente de alimentación en las fichas de cada versión. |
 | Controlador maestro | ESP32 o Arduino Mega; el reporte presenta ambas opciones, no una selección final. |
 | Referencia eléctrica | GND común entre controlador y alimentación de servos, según el esquema propuesto. |
 
@@ -41,11 +41,11 @@ El reporte especifica que el prototipo **no cuenta con topes mecánicos rígidos
 
 **No operar el brazo con carga ni habilitar actuadores de alta potencia hasta instalar y comprobar un paro de emergencia físico que interrumpa la energía de los actuadores.** Los límites por software son una protección complementaria, no un sustituto del paro físico. Añadir también cubiertas para bandas, poleas y puntos de pellizco; comprobar límites con velocidad y corriente reducidas, sin carga y con una zona de exclusión.
 
-La fuerza teórica del husillo calculada en el reporte no aplica al gripper impreso que se instaló. Mantener manos fuera de las garras, restringir fuerza y velocidad durante pruebas y medir la fuerza de cierre del mecanismo final antes de utilizarlo.
+La fuerza teórica del husillo T8 calculada en el reporte no aplica al tornillo impreso que acciona las tres garras. Mantener manos fuera de las garras, restringir fuerza y velocidad durante pruebas y medir la fuerza de cierre del mecanismo final antes de utilizarlo.
 
 ## Datos por confirmar antes de una puesta en marcha
 
-- La configuración confirmada usa tres NEMA 17 (base, codo y Pitch) y un NEMA 34 (hombro); confirmar los servos y el accionamiento final del gripper.
+- La configuración confirmada usa tres NEMA 17 (base, codo y Pitch), un NEMA 34 (hombro), un RDS5180 en Yaw y dos DS3218 en Roll y gripper; confirmar tensión, corriente y montaje según las fichas técnicas.
 - Confirmar controlador, drivers, tensiones, corrientes, cableado y fuente para cada motor.
 - Definir límites articulares, método de homing, perfiles de velocidad y respuesta ante pérdida de comunicación.
 - Incorporar y probar el paro de emergencia físico y las cubiertas mecánicas.

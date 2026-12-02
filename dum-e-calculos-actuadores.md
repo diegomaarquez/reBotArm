@@ -87,19 +87,19 @@ D_primitivo = (Z · p) / π
 
 `Z` es el número de dientes y `p` el paso de la banda. Las relaciones y torques de salida siguientes son valores reportados; las pérdidas por eficiencia, tensado, elasticidad, aceleración y temperatura requieren validación.
 
-| Articulación | Actuador reportado | Etapas de transmisión | Relación total | Torque de salida reportado | Torque de diseño |
+| Articulación | Actuador instalado | Transmisión | Relación total | Torque nominal/reportado | Torque de diseño reportado |
 |---|---|---|---:|---:|---:|
 | Joint 1 — Base | NEMA 17 instalado + planetaria 10:1 | 20T → 60T (3:1) | 30:1 | ≈12,0 N·m | ≈9–12 N·m |
 | Joint 2 — Hombro | NEMA 34 de alto torque | 24T → 120T (5:1) | 5:1 | ≈20,7–46,4 N·m | ≈46,35 N·m |
 | Joint 3 — Codo | NEMA 17 instalado + planetaria 10:1 | 20T → 50T y 20T → 54T | 67,5:1 | ≈23–26 N·m | ≈25,89 N·m |
 | Joint 4 — Pitch | NEMA 17 instalado + planetaria 10:1 | 20T → 50T o 90T | 25:1–45:1 | ≈10–16,2 N·m | ≈8,3 N·m |
-| Joint 5 — Yaw | RDS5180, 80 kgf·cm | Acople directo | 1:1 | ≈7,85–8,3 N·m a 7,4 V (reporte) | ≈8,3 N·m |
-| Joint 6 — Roll | DS3240, 40 kgf·cm | Acople directo y rodamiento frontal | 1:1 | ≈3,92 N·m a 7,4 V | ≈2,2 N·m |
-| Gripper | Estructura impresa en 3D | Mecanismo y actuador final no especificados | No documentada | No calculable con los datos actuales | Requiere medición |
+| Joint 5 — Yaw | [RDS5180, clase 80 kgf·cm](https://uelectronics.com/wp-content/uploads/2025/12/RDS5180-80Kg-Datasheet.pdf) | Acople directo | 1:1 | ≈7,85 N·m (conversión nominal) | ≈8,3 N·m en el reporte |
+| Joint 6 — Roll | DS3218, clase 40 kgf·cm | Acople directo y rodamiento frontal | 1:1 | ≈3,92 N·m (conversión nominal) | ≈2,2 N·m en el reporte |
+| Gripper | [DS3218, clase 20 kgf·cm](https://uelectronics.com/wp-content/uploads/2025/12/Datasheet-DS3218-20Kg.pdf) | Tornillo impreso con elemento dentado; mueve tres garras | No documentada | Servo: ≈1,96 N·m nominal; fuerza de agarre no calculada | Requiere medición |
 
-La configuración final confirmada usa tres NEMA 17 para Base, Codo y Pitch, y un NEMA 34 para Hombro. La BOM del reporte indicaba cuatro NEMA 17; se toma la configuración final del prototipo por encima de ese conteo preliminar. El husillo T8 y su cálculo de fuerza pertenecen a la propuesta original y no describen el gripper impreso instalado.
+La configuración final confirmada usa tres NEMA 17 para Base, Codo y Pitch, un NEMA 34 para Hombro y los servos listados para Yaw, Roll y el gripper. La BOM del reporte indicaba cuatro NEMA 17; se toma la configuración final del prototipo por encima de ese conteo preliminar. El husillo T8 del reporte se sustituyó por el tornillo impreso del gripper.
 
-La estimación de torque del hombro cubre el requisito solo en el extremo superior del rango reportado. El codo también se aproxima al requisito únicamente en la parte alta de su intervalo. Para Joint 5, la conversión de `80 kgf·cm × 0,09807 ≈ 7,85 N·m` no coincide exactamente con el extremo de 8,3 N·m que también consigna la tabla del reporte. Verificar el torque real a 7,4 V con la ficha técnica. Además, el torque máximo de un servo no debe tratarse como torque continuo sin una curva del fabricante y una validación térmica.
+La estimación de torque del hombro cubre el requisito solo en el extremo superior del rango reportado. El codo también se aproxima al requisito únicamente en la parte alta de su intervalo. Para Joint 5, la conversión de `80 kgf·cm × 0,09807 ≈ 7,85 N·m` no coincide exactamente con el extremo de 8,3 N·m que también consigna la tabla del reporte. Verificar las condiciones de operación en las fichas técnicas. Además, el torque máximo de un servo no debe tratarse como torque continuo sin una curva del fabricante y una validación térmica. El torque nominal del servo del gripper no determina directamente la fuerza de agarre: faltan el paso y la geometría del tornillo impreso, las pérdidas y la geometría de las garras.
 
 ## Observaciones de dimensionamiento
 

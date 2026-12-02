@@ -49,11 +49,11 @@ A_eje = π · d² / 4
         ≈ 0,44 MPa
 ```
 
-El documento compara este esfuerzo con `τ_y ≈ 215 MPa` para AISI 304. Esta comparación solo cubre cortante simple idealizado del eje; no sustituye la revisión de flexión del eje, apoyos, holguras, rodamientos, fatiga, fijaciones ni concentraciones de carga.
+El documento compara este esfuerzo con `τ_y ≈ 215 MPa` para AISI 304. Esta comparación solo cubre cortante simple idealizado del eje AISI 304 del análisis; no debe aplicarse a los tres ejes del gripper, que son de acero 6065. Tampoco sustituye la revisión de flexión del eje, apoyos, holguras, rodamientos, fatiga, fijaciones ni concentraciones de carga.
 
 ## Cálculo del reporte original: no aplicable al gripper fabricado
 
-El reporte original propuso un husillo T8 de paso `P = 2 mm = 0,002 m`, eficiencia `η = 0,42` y torque de servo `τ_servo = 0,98 N·m`. En el prototipo, el husillo se reemplazó por un mecanismo de gripper impreso en 3D; por lo tanto, el cálculo siguiente es solo una referencia del diseño descartado:
+El reporte original propuso un husillo T8 de paso `P = 2 mm = 0,002 m`, eficiencia `η = 0,42` y torque de servo `τ_servo = 0,98 N·m`. En el prototipo, ese husillo se sustituyó por un tornillo impreso en 3D con un elemento dentado en la entrada, accionado por un servo DS3218 de clase 20 kgf·cm y conectado a tres garras. Por ello, el cálculo siguiente es solo una referencia del diseño descartado:
 
 ```text
 F_lineal = (2π · η · τ_servo) / P
@@ -65,7 +65,7 @@ F_retención = 2 · μ_s · F_lineal
             ≈ 1.680 N
 ```
 
-El reporte asume un coeficiente de fricción `μ_s ≈ 0,65` para las puntas Ecoflex y consigna una fuerza lineal superior a 1.200 N. Estos valores **no describen ni estiman la fuerza del gripper fabricado**. No usar la cifra como carga segura de manipulación; para el prototipo se debe identificar el accionamiento instalado y medir la fuerza de cierre.
+El reporte asume un coeficiente de fricción `μ_s ≈ 0,65` para las puntas Ecoflex y consigna una fuerza lineal superior a 1.200 N. Estos valores **no describen ni estiman la fuerza del gripper fabricado**. No usar la cifra como carga segura de manipulación; el paso y la geometría del tornillo impreso, las pérdidas de transmisión y la geometría de las garras no están cuantificados. Medir la fuerza de cierre del prototipo.
 
 ## Límites de esta verificación
 

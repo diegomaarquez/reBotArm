@@ -40,12 +40,12 @@ Montar el eje inoxidable de Ø8 mm en el extremo superior del eslabón 1 de 264,
 ### 4. Muñeca — Joints 4, 5 y 6
 
 1. Instalar el NEMA 17 sobre el antebrazo para mover el bloque Joint 4 Pitch mediante banda y eje Ø8 mm con rodamientos 608ZZ.
-2. Montar la horquilla Joint 5 Yaw con eje vertical Ø8 mm y dos rodamientos 608ZZ en tándem dentro del bloque Pitch; accionar con el servo RDS5180.
-3. Fijar el DS3240 al frente de la horquilla para el giro Roll. Apoyar la espiga frontal de la base del gripper en un rodamiento 608ZZ para reducir la carga radial sobre el eje del servo.
+2. Montar la horquilla Joint 5 Yaw con eje vertical Ø8 mm y dos rodamientos 608ZZ en tándem dentro del bloque Pitch; accionar con el servo RDS5180 de clase 80 kgf·cm.
+3. Fijar el DS3218 de clase 40 kgf·cm al frente de la horquilla para el giro Roll. Apoyar la espiga frontal de la base del gripper en un rodamiento 608ZZ para reducir la carga radial sobre el eje del servo.
 
 ### 5. Efector final — Gripper
 
-El prototipo utiliza un gripper impreso en 3D en lugar del husillo T8 y el carro con tuerca de latón propuestos en el reporte. Sus ejes se cortaron y tornearon en acero 6065. El reporte no describe el mecanismo ni el actuador final de esta versión, por lo que no se atribuyen al prototipo el MG996R, el husillo o las fuerzas calculadas para ellos.
+El prototipo utiliza tres garras accionadas por un tornillo impreso en 3D, con un elemento dentado en la entrada. Un servo DS3218 de clase 20 kgf·cm hace girar el tornillo para abrir y cerrar las garras; es distinto del husillo T8 con tuerca de latón propuesto en el reporte. Los tres ejes de las garras son de acero 6065, Ø8 mm, cortados y torneados. La fuerza calculada para el husillo T8 no aplica a este mecanismo.
 
 ## Comprobaciones antes de cerrar el ensamble
 
