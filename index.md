@@ -79,8 +79,15 @@ Este sitio amplía el reporte técnico del reBot-DevArm rediseñado: arquitectur
 		<span class="site-project-navigation__description">Diagrama eléctrico, vista Gerber y modelo 3D de la distribución de alimentación.</span>
 		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
 	</a>
-	<a href="{{ '/dum-e-presentacion/' | relative_url }}">
+	<a href="{{ '/dum-e-codigo-control-web/' | relative_url }}">
 		<span class="site-project-navigation__number">09</span>
+		<span class="site-project-navigation__category">SOFTWARE · INTERFAZ WEB</span>
+		<strong>Código del control web</strong>
+		<span class="site-project-navigation__description">Análisis del HTML, controles, protocolo WebSocket, simulación y seguridad.</span>
+		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
+	</a>
+	<a href="{{ '/dum-e-presentacion/' | relative_url }}">
+		<span class="site-project-navigation__number">10</span>
 		<span class="site-project-navigation__category">DOCUMENTACIÓN</span>
 		<strong>Presentación</strong>
 		<span class="site-project-navigation__description">Consulta la presentación de D.U.M-E o descarga el archivo PowerPoint.</span>

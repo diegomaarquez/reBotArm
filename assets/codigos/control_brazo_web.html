@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DUME - Control Brazo Robótico 6-GDL (ESP32)</title>
+
+  <!-- Fuente Inter para legibilidad técnica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS para diseño responsivo rápido -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================================================
+       VARIABLES CSS (:root) - MODIFICA AQUÍ LOS COLORES Y ESTILO GENERAL
+       ========================================================================= */
+    :root {
+      --bg-app: #0b0f17;           /* Fondo principal de la pantalla */
+      --bg-panel: #131a26;         /* Fondo de tarjetas y secciones */
+      --bg-input: #0e1420;         /* Fondo de campos de texto y consola */
+      --border-color: #243044;     /* Color de bordes */
+      --text-primary: #e6edf7;     /* Texto principal */
+      --text-muted: #8b9bb4;       /* Texto secundario y etiquetas */
+
+      --accent: #00d4ff;           /* Color principal (sliders, botones activos) */
+      --accent-hover: #38e0ff;     /* Hover del color principal */
+      --status-ok: #10b981;        /* Verde: Conectado */
+      --status-warn: #f59e0b;      /* Amarillo/Ámbar: Conectando / Reconectando */
+      --status-err: #ef4444;       /* Rojo: Desconectado / Error / Paro */
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Tarjetas con borde técnico sutil */
+    .panel-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+    }
+
+    .input-tech {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+    .input-tech:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
+    }
+
+    /* =========================================================================
+       ESTILO PERSONALIZADO DE SLIDERS (0° - 300°)
+       ========================================================================= */
+    input[type="range"].actuator-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #1f2b3e;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].actuator-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #0b0f17;
+      box-shadow: 0 0 10px rgba(0, 212, 255, 0.45);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].actuator-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: var(--accent-hover);
+    }
+    input[type="range"].actuator-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #0b0f17;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       LED INDICADOR DE ESTADO CON ANIMACIÓN
+       ========================================================================= */
+    .status-led {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .led-disconnected {
+      background-color: var(--status-err);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+    }
+    .led-connected {
+      background-color: var(--status-ok);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+    }
+    .led-connecting {
+      background-color: var(--status-warn);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+      animation: pulse-led 1s infinite ease-in-out;
+    }
+
+    @keyframes pulse-led {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    /* Estado bloqueado para la Sección 2 cuando no hay conexión */
+    .section-locked {
+      opacity: 0.45;
+      pointer-events: none;
+      user-select: none;
+      filter: grayscale(35%);
+    }
+  </style>
+</head>
+<body class="min-h-screen p-3 sm:p-6">
+
+  <!-- Contenedor principal centrado y responsivo -->
+  <div class="max-w-6xl mx-auto space-y-5">
+
+    <!-- =======================================================================
+         ENCABEZADO DE LA INTERFAZ
+         ======================================================================= -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-2 border-b border-slate-800">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <span class="inline-block w-2.5 h-6 rounded-sm" style="background: var(--accent);"></span>
+          DUME &mdash; Control de Brazo Robótico (6 GDL)
+        </h1>
+        <p class="text-xs sm:text-sm mt-0.5" style="color: var(--text-muted);">
+          Interfaz WebSocket para ESP32 en modo Access Point &bull; Rango por actuador: 0&deg; a 300&deg;
+        </p>
+      </div>
+
+      <!-- Interruptor de Modo Simulación (para probar sin ESP32 físico) -->
+      <div class="flex items-center gap-3 panel-card px-3.5 py-2 rounded-xl self-start sm:self-auto">
+        <label for="simModeToggle" class="text-xs font-medium cursor-pointer select-none" style="color: var(--text-muted);">
+          Modo Simulación
+        </label>
+        <input id="simModeToggle" type="checkbox" class="w-4 h-4 accent-cyan-400 cursor-pointer">
+        <!-- Botón visible solo en simulación y conectado para probar caída de red -->
+        <button id="btnSimDrop" type="button"
+          class="hidden text-xs px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition">
+          Simular caída
+        </button>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         SECCIÓN 1: CONEXIÓN CON EL ESP32 (ACCESS POINT)
+         ======================================================================= -->
+    <section class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wider" style="color: var(--accent);">
+          1. Conexión con ESP32
+        </h2>
+
+        <!-- Indicador visual de estado con LED -->
+        <div class="flex items-center gap-2.5 bg-slate-900/80 border border-slate-700/70 px-3.5 py-1.5 rounded-full">
+          <span id="statusLed" class="status-led led-disconnected"></span>
+          <span id="statusText" class="text-xs sm:text-sm font-medium text-slate-200">Desconectado</span>
+        </div>
+      </div>
+
+      <!-- Controles de IP, Puerto y Botón Conectar/Desconectar -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+        <!-- Input IP del ESP32 -->
+        <div class="sm:col-span-5">
+          <label for="espIp" class="block text-xs mb-1.5" style="color: var(--text-muted);">
+            Dirección IP del ESP32 (AP)
+          </label>
+          <input id="espIp" type="text" value="192.168.4.1" placeholder="192.168.4.1"
+            class="input-tech font-mono-tech w-full px-3 py-2.5 rounded-xl text-sm">
+        </div>
+
+        <!-- Input Puerto o Ruta WebSocket -->
+        <div class="sm:col-span-3">
+          <label for="espPort" class="block text-xs mb-1.5" style="color: var(--text-muted);">
+            Puerto / Ruta WS
+          </label>
+          <input id="espPort" type="text" value="81" placeholder="81 o 80/ws"
+            class="input-tech font-mono-tech w-full px-3 py-2.5 rounded-xl text-sm">
+        </div>
+
+        <!-- Botón principal Conectar / Desconectar -->
+        <div class="sm:col-span-4 flex gap-2">
+          <button id="btnConnect" type="button"
+            class="w-full py-2.5 px-4 rounded-xl font-semibold text-sm text-slate-950 transition cursor-pointer"
+            style="background-color: var(--accent);">
+            Conectar al ESP32
+          </button>
+        </div>
+      </div>
+
+      <!-- Banner de Reconexión Automática (oculto por defecto) -->
+      <div id="reconnectBanner"
+        class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/40">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-200">
+          <span class="status-led led-connecting"></span>
+          <span id="reconnectInfo">Conexión perdida. Intentando reconectar...</span>
+        </div>
+        <button id="btnCancelReconnect" type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 transition self-start sm:self-auto">
+          Cancelar reconexión
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECCIÓN 2: CONTROL DEL BRAZO ROBÓTICO (6 GRADOS DE LIBERTAD)
+         Permanece bloqueada hasta lograr conexión exitosa con el ESP32
+         ======================================================================= -->
+    <section class="panel-card rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+      <!-- Cabecera de la Sección 2 + Botones globales -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-sm font-semibold uppercase tracking-wider" style="color: var(--accent);">
+            2. Control de Actuadores (6 GDL)
+          </h2>
+          <p id="lockHint" class="text-xs mt-0.5 text-amber-400">
+            Bloqueado: conecta con el ESP32 para habilitar el movimiento del brazo.
+          </p>
+        </div>
+
+        <!-- Botones de acción rápida (Home y Paro/Reset) -->
+        <div id="globalActions" class="flex flex-wrap gap-2 section-locked">
+          <button id="btnHome" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 transition">
+            Posición Home (150&deg;)
+          </button>
+          <button id="btnReset" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/40 transition">
+            Paro / Reset (0&deg;)
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenedor de las 6 tarjetas de actuadores (se generan desde JS) -->
+      <div id="actuatorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 section-locked">
+        <!-- Generado dinámicamente por renderActuators() -->
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECCIÓN 3: CONSOLA DE MONITOREO (LOG DE MENSAJES Y EVENTOS)
+         ======================================================================= -->
+    <section class="panel-card rounded-2xl p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
+          Monitor de Comunicación (WebSocket)
+        </h3>
+        <button id="btnClearLog" type="button"
+          class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+          Limpiar consola
+        </button>
+      </div>
+      <div id="consoleLog"
+        class="input-tech font-mono-tech rounded-xl p-3 h-36 overflow-y-auto text-xs space-y-1">
+        <!-- Los eventos aparecen aquí -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =========================================================================
+       LÓGICA JAVASCRIPT (WEBSOCKETS, CONTROL 0-300°, THROTTLE Y RECONEXIÓN)
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       1. CONFIGURACIÓN PRINCIPAL (MODIFICA AQUÍ PARÁMETROS DEL ROBOT Y RED)
+       ========================================================================= */
+    const MIN_ANGLE = 0;                // Límite mínimo estricto en grados
+    const MAX_ANGLE = 300;              // Límite máximo estricto en grados
+    const HOME_ANGLE = 150;             // Ángulo para el botón "Posición Home"
+    const FINE_STEP = 5;                // Incremento/decremento de botones -5° / +5°
+
+    const THROTTLE_MS = 45;             // Tiempo mínimo (ms) entre envíos al arrastrar un slider
+    const RECONNECT_INTERVAL_MS = 3000; // Reintento cada 3 segundos si cae la conexión
+    const RECONNECT_MAX_TIME_MS = 30000;// Tiempo máximo (30 s) intentando reconectar
+
+    // Definición de los 6 grados de libertad (puedes cambiar nombres o ángulo inicial)
+    const ACTUATORS = [
+      { id: 1, name: "Actuador 1 - Base",         angle: HOME_ANGLE },
+      { id: 2, name: "Actuador 2 - Hombro",       angle: HOME_ANGLE },
+      { id: 3, name: "Actuador 3 - Codo",         angle: HOME_ANGLE },
+      { id: 4, name: "Actuador 4 - Muñeca Pitch", angle: HOME_ANGLE },
+      { id: 5, name: "Actuador 5 - Muñeca Roll",  angle: HOME_ANGLE },
+      { id: 6, name: "Actuador 6 - Efector/Pinza",angle: HOME_ANGLE }
+    ];
+
+    /* =========================================================================
+       2. ESTADO INTERNO DE LA APLICACIÓN
+       ========================================================================= */
+    let ws = null;                      // Instancia activa de WebSocket
+    let isConnected = false;            // Bandera de conexión activa
+    let manualDisconnect = false;       // True si el usuario presionó "Desconectar"
+    let isSimMode = false;              // Modo simulación sin ESP32 físico
+
+    // Variables para controlar la reconexión automática
+    let reconnectTimer = null;
+    let countdownTimer = null;
+    let reconnectAttempt = 0;
+    let reconnectDeadline = 0;
+
+    // Control de frecuencia (throttle) independiente por cada actuador
+    const lastSentTime = {};
+    const pendingTimers = {};
+
+    /* =========================================================================
+       3. REFERENCIAS A ELEMENTOS DEL DOM
+       ========================================================================= */
+    const elIp = document.getElementById("espIp");
+    const elPort = document.getElementById("espPort");
+    const btnConnect = document.getElementById("btnConnect");
+    const statusLed = document.getElementById("statusLed");
+    const statusText = document.getElementById("statusText");
+    const simModeToggle = document.getElementById("simModeToggle");
+    const btnSimDrop = document.getElementById("btnSimDrop");
+
+    const reconnectBanner = document.getElementById("reconnectBanner");
+    const reconnectInfo = document.getElementById("reconnectInfo");
+    const btnCancelReconnect = document.getElementById("btnCancelReconnect");
+
+    const actuatorsGrid = document.getElementById("actuatorsGrid");
+    const globalActions = document.getElementById("globalActions");
+    const lockHint = document.getElementById("lockHint");
+    const btnHome = document.getElementById("btnHome");
+    const btnReset = document.getElementById("btnReset");
+
+    const consoleLog = document.getElementById("consoleLog");
+    const btnClearLog = document.getElementById("btnClearLog");
+
+    /* =========================================================================
+       4. UTILIDADES: CONSOLA Y RESTRICCIÓN ESTRICTA DE ÁNGULO (CLAMPING)
+       ========================================================================= */
+
+    // Escribe una línea con hora en la consola inferior
+    function addLog(message, type = "info") {
+      const time = new Date().toLocaleTimeString("es-MX", { hour12: false });
+      const colors = {
+        info: "text-slate-300",
+        ok:   "text-emerald-400",
+        warn: "text-amber-400",
+        err:  "text-red-400",
+        tx:   "text-cyan-300",
+        rx:   "text-purple-300"
+      };
+      const line = document.createElement("div");
+      line.className = colors[type] || colors.info;
+      line.textContent = `[${time}] ${message}`;
+      consoleLog.appendChild(line);
+      consoleLog.scrollTop = consoleLog.scrollHeight;
+    }
+
+    // Fuerza cualquier valor numérico a mantenerse estrictamente entre 0 y 300
+    function clampAngle(value) {
+      const num = parseInt(value, 10);
+      if (isNaN(num)) return MIN_ANGLE;
+      return Math.max(MIN_ANGLE, Math.min(MAX_ANGLE, num));
+    }
+
+    /* =========================================================================
+       5. CONSTRUCCIÓN DE TARJETAS DE LOS 6 ACTUADORES
+       ========================================================================= */
+    function renderActuators() {
+      actuatorsGrid.innerHTML = "";
+
+      ACTUATORS.forEach((act) => {
+        const card = document.createElement("div");
+        card.className = "rounded-xl p-4 bg-slate-900/70 border border-slate-800 space-y-3";
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-slate-100">${act.name}</span>
+            <span id="badge-${act.id}" class="font-mono-tech text-xs px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              ${act.angle}&deg;
+            </span>
+          </div>
+
+          <!-- Slider 0 a 300 grados -->
+          <div class="space-y-1">
+            <input id="slider-${act.id}" type="range" min="${MIN_ANGLE}" max="${MAX_ANGLE}" value="${act.angle}"
+              class="actuator-slider">
+            <div class="flex justify-between text-[11px] font-mono-tech text-slate-500">
+              <span>${MIN_ANGLE}&deg;</span>
+              <span>${HOME_ANGLE}&deg;</span>
+              <span>${MAX_ANGLE}&deg;</span>
+            </div>
+          </div>
+
+          <!-- Ajuste fino (-5° / Input numérico / +5°) -->
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" data-id="${act.id}" data-delta="-${FINE_STEP}"
+              class="btn-fine flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              -${FINE_STEP}&deg;
+            </button>
+
+            <input id="input-${act.id}" type="number" min="${MIN_ANGLE}" max="${MAX_ANGLE}" value="${act.angle}"
+              class="input-tech font-mono-tech w-20 text-center py-1.5 rounded-lg text-sm">
+
+            <button type="button" data-id="${act.id}" data-delta="${FINE_STEP}"
+              class="btn-fine flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              +${FINE_STEP}&deg;
+            </button>
+          </div>
+        `;
+
+        actuatorsGrid.appendChild(card);
+
+        // Eventos del slider (envío continuo con throttle)
+        const slider = card.querySelector(`#slider-${act.id}`);
+        const numInput = card.querySelector(`#input-${act.id}`);
+
+        slider.addEventListener("input", () => {
+          updateActuator(act.id, slider.value, true);
+        });
+
+        // Evento al cambiar el input numérico (valida y aplica clamp estricto 0-300)
+        numInput.addEventListener("change", () => {
+          updateActuator(act.id, numInput.value, false);
+        });
+      });
+
+      // Eventos para los botones de ajuste fino (-5° y +5°)
+      document.querySelectorAll(".btn-fine").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = parseInt(btn.dataset.id, 10);
+          const delta = parseInt(btn.dataset.delta, 10);
+          const current = ACTUATORS.find((a) => a.id === id).angle;
+          updateActuator(id, current + delta, false);
+        });
+      });
+    }
+
+    // Sincroniza UI (slider, input y badge) y envía el ángulo al ESP32
+    function updateActuator(id, rawValue, useThrottle) {
+      const safeAngle = clampAngle(rawValue);
+      const act = ACTUATORS.find((a) => a.id === id);
+      if (!act) return;
+
+      act.angle = safeAngle;
+      document.getElementById(`slider-${id}`).value = safeAngle;
+      document.getElementById(`input-${id}`).value = safeAngle;
+      document.getElementById(`badge-${id}`).textContent = `${safeAngle}°`;
+
+      if (useThrottle) {
+        sendActuatorThrottled(id, safeAngle);
+      } else {
+        sendToESP32({ actuador: id, angulo: safeAngle });
+      }
+    }
+
+    /* =========================================================================
+       6. ENVÍO DE MENSAJES AL ESP32 (JSON + THROTTLE)
+       Modifica el objeto JSON aquí si tu firmware en el ESP32 espera otras claves
+       ========================================================================= */
+    function sendActuatorThrottled(id, angle) {
+      const now = Date.now();
+      const elapsed = now - (lastSentTime[id] || 0);
+
+      if (elapsed >= THROTTLE_MS) {
+        lastSentTime[id] = now;
+        sendToESP32({ actuador: id, angulo: angle });
+      } else {
+        // Garantiza que el último valor al soltar el slider siempre se envíe
+        clearTimeout(pendingTimers[id]);
+        pendingTimers[id] = setTimeout(() => {
+          lastSentTime[id] = Date.now();
+          sendToESP32({ actuador: id, angulo: angle });
+        }, THROTTLE_MS - elapsed);
+      }
+    }
+
+    function sendToESP32(payloadObj) {
+      if (!isConnected) return;
+
+      const jsonMsg = JSON.stringify(payloadObj);
+
+      // Si está activo el Modo Simulación, solo registramos el envío
+      if (isSimMode) {
+        addLog(`TX (Sim) → ${jsonMsg}`, "tx");
+        return;
+      }
+
+      try {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          ws.send(jsonMsg);
+          addLog(`TX → ${jsonMsg}`, "tx");
+        }
+      } catch (err) {
+        addLog(`Error al enviar datos: ${err.message}`, "err");
+      }
+    }
+
+    /* =========================================================================
+       7. GESTIÓN DE ESTADOS DE INTERFAZ (BLOQUEO / DESBLOQUEO DE SECCIÓN 2)
+       ========================================================================= */
+    function setUIState(state, customMessage = "") {
+      statusLed.className = "status-led";
+
+      if (state === "connected") {
+        isConnected = true;
+        statusLed.classList.add("led-connected");
+        statusText.textContent = customMessage || "Conectado con éxito";
+        btnConnect.textContent = "Desconectar";
+        btnConnect.style.backgroundColor = "var(--status-err)";
+        btnConnect.style.color = "#ffffff";
+
+        // Habilita la Sección 2
+        actuatorsGrid.classList.remove("section-locked");
+        globalActions.classList.remove("section-locked");
+        lockHint.textContent = "Conectado: control del brazo habilitado (0° a 300°).";
+        lockHint.className = "text-xs mt-0.5 text-emerald-400";
+
+        // Bloquea inputs de IP/Puerto mientras está conectado
+        elIp.disabled = true;
+        elPort.disabled = true;
+        btnSimDrop.classList.toggle("hidden", !isSimMode);
+      }
+      else if (state === "connecting" || state === "reconnecting") {
+        isConnected = false;
+        statusLed.classList.add("led-connecting");
+        statusText.textContent = customMessage || (state === "connecting" ? "Conectando..." : "Reconectando...");
+        btnConnect.textContent = "Cancelar";
+        btnConnect.style.backgroundColor = "var(--status-warn)";
+        btnConnect.style.color = "#0b0f17";
+
+        lockControls("Esperando conexión con el ESP32...");
+        btnSimDrop.classList.add("hidden");
+      }
+      else {
+        // Estado "disconnected"
+        isConnected = false;
+        statusLed.classList.add("led-disconnected");
+        statusText.textContent = customMessage || "Desconectado";
+        btnConnect.textContent = "Conectar al ESP32";
+        btnConnect.style.backgroundColor = "var(--accent)";
+        btnConnect.style.color = "#0b0f17";
+
+        lockControls("Bloqueado: conecta con el ESP32 para habilitar el movimiento del brazo.");
+        elIp.disabled = false;
+        elPort.disabled = false;
+        btnSimDrop.classList.add("hidden");
+      }
+    }
+
+    function lockControls(hintText) {
+      actuatorsGrid.classList.add("section-locked");
+      globalActions.classList.add("section-locked");
+      lockHint.textContent = hintText;
+      lockHint.className = "text-xs mt-0.5 text-amber-400";
+    }
+
+    /* =========================================================================
+       8. CONEXIÓN WEBSOCKET Y RECONEXIÓN AUTOMÁTICA POR TIEMPO DETERMINADO
+       ========================================================================= */
+    function buildWsUrl() {
+      const ip = elIp.value.trim() || "192.168.4.1";
+      const port = elPort.value.trim() || "81";
+      return `ws://${ip}:${port}`;
+    }
+
+    function connectToESP32() {
+      manualDisconnect = false;
+      const url = buildWsUrl();
+      setUIState("connecting", `Conectando a ${url}...`);
+      addLog(`Intentando conectar a ${url}...`, "info");
+
+      // Lógica del Modo Simulación (sin ESP32 físico)
+      if (isSimMode) {
+        setTimeout(() => {
+          if (manualDisconnect) return;
+          stopReconnection();
+          setUIState("connected", "Conectado (Modo Simulación)");
+          addLog("Conexión simulada establecida con éxito.", "ok");
+        }, 600);
+        return;
+      }
+
+      // Conexión WebSocket real al ESP32
+      try {
+        ws = new WebSocket(url);
+
+        ws.onopen = () => {
+          stopReconnection();
+          setUIState("connected", "Conectado con éxito");
+          addLog(`Conectado al ESP32 en ${url}`, "ok");
+        };
+
+        ws.onmessage = (event) => {
+          addLog(`RX ← ${event.data}`, "rx");
+        };
+
+        ws.onerror = () => {
+          addLog("Error de comunicación WebSocket con el ESP32.", "err");
+        };
+
+        ws.onclose = () => {
+          ws = null;
+          if (manualDisconnect) {
+            setUIState("disconnected", "Desconectado");
+            addLog("Desconexión manual completada.", "info");
+          } else {
+            // Caída inesperada: inicia reconexión automática
+            handleUnexpectedDisconnect();
+          }
+        };
+      } catch (err) {
+        addLog(`URL inválida o fallo al abrir WebSocket: ${err.message}`, "err");
+        setUIState("disconnected", "Error de conexión");
+      }
+    }
+
+    function disconnectFromESP32() {
+      manualDisconnect = true;
+      stopReconnection();
+
+      if (ws) {
+        try { ws.close(); } catch (_) {}
+        ws = null;
+      }
+      setUIState("disconnected", "Desconectado");
+      addLog("Desconectado por el usuario.", "info");
+    }
+
+    // Inicia el ciclo de reconexión automática (cada 3s hasta completar 30s)
+    function handleUnexpectedDisconnect() {
+      // Si ya estamos en proceso de reconexión, no reiniciamos el contador global
+      if (reconnectDeadline > Date.now()) return;
+
+      reconnectAttempt = 0;
+      reconnectDeadline = Date.now() + RECONNECT_MAX_TIME_MS;
+      reconnectBanner.classList.remove("hidden");
+      setUIState("reconnecting", "Reconectando...");
+      addLog(`Conexión perdida. Reintentando por ${RECONNECT_MAX_TIME_MS / 1000}s...`, "warn");
+
+      // Actualiza el texto de cuenta regresiva cada segundo
+      updateReconnectBanner();
+      countdownTimer = setInterval(updateReconnectBanner, 1000);
+
+      // Programa el primer reintento
+      scheduleNextAttempt();
+    }
+
+    function scheduleNextAttempt() {
+      if (manualDisconnect) return;
+
+      const remaining = reconnectDeadline - Date.now();
+      if (remaining <= 0) {
+        stopReconnection();
+        setUIState("disconnected", "Reconexión fallida (tiempo agotado)");
+        addLog("Tiempo de reconexión agotado. Verifica el Wi-Fi del ESP32.", "err");
+        return;
+      }
+
+      reconnectTimer = setTimeout(() => {
+        if (manualDisconnect || isConnected) return;
+        reconnectAttempt++;
+        updateReconnectBanner();
+        addLog(`Intento de reconexión #${reconnectAttempt}...`, "warn");
+
+        if (isSimMode) {
+          // En simulación, reconecta automáticamente en el intento #2 para probar el flujo
+          if (reconnectAttempt >= 2) {
+            stopReconnection();
+            setUIState("connected", "Reconectado (Modo Simulación)");
+            addLog("Reconexión simulada exitosa.", "ok");
+          } else {
+            scheduleNextAttempt();
+          }
+          return;
+        }
+
+        // Intento real de WebSocket
+        try {
+          const url = buildWsUrl();
+          ws = new WebSocket(url);
+
+          ws.onopen = () => {
+            stopReconnection();
+            setUIState("connected", "Conectado con éxito");
+            addLog(`Reconexión exitosa en el intento #${reconnectAttempt}.`, "ok");
+          };
+          ws.onmessage = (e) => addLog(`RX ← ${e.data}`, "rx");
+          ws.onerror = () => {};
+          ws.onclose = () => {
+            ws = null;
+            if (!manualDisconnect && !isConnected) {
+              scheduleNextAttempt();
+            }
+          };
+        } catch (_) {
+          scheduleNextAttempt();
+        }
+      }, RECONNECT_INTERVAL_MS);
+    }
+
+    function updateReconnectBanner() {
+      const secsLeft = Math.max(0, Math.ceil((reconnectDeadline - Date.now()) / 1000));
+      reconnectInfo.textContent =
+        `Conexión perdida. Intento #${reconnectAttempt || 1} — Tiempo restante: ${secsLeft}s`;
+    }
+
+    function stopReconnection() {
+      clearTimeout(reconnectTimer);
+      clearInterval(countdownTimer);
+      reconnectTimer = null;
+      countdownTimer = null;
+      reconnectDeadline = 0;
+      reconnectBanner.classList.add("hidden");
+    }
+
+    /* =========================================================================
+       9. EVENTOS DE BOTONES PRINCIPALES E INICIALIZACIÓN
+       ========================================================================= */
+    btnConnect.addEventListener("click", () => {
+      if (isConnected || reconnectDeadline > 0 || (ws && ws.readyState === WebSocket.CONNECTING)) {
+        disconnectFromESP32();
+      } else {
+        connectToESP32();
+      }
+    });
+
+    btnCancelReconnect.addEventListener("click", () => {
+      disconnectFromESP32();
+      addLog("Reconexión automática cancelada.", "warn");
+    });
+
+    // Modo simulación
+    simModeToggle.addEventListener("change", () => {
+      if (isConnected || reconnectDeadline > 0) {
+        disconnectFromESP32();
+      }
+      isSimMode = simModeToggle.checked;
+      addLog(isSimMode ? "Modo Simulación ACTIVADO." : "Modo Simulación DESACTIVADO.", "info");
+    });
+
+    // Botón para probar la reconexión automática en Modo Simulación
+    btnSimDrop.addEventListener("click", () => {
+      if (isSimMode && isConnected) {
+        isConnected = false;
+        handleUnexpectedDisconnect();
+      }
+    });
+
+    // Botón Posición Home (150° en los 6 actuadores)
+    btnHome.addEventListener("click", () => {
+      ACTUATORS.forEach((act) => updateActuator(act.id, HOME_ANGLE, false));
+      addLog(`Todos los actuadores enviados a Home (${HOME_ANGLE}°).`, "ok");
+    });
+
+    // Botón Paro / Reset (0° en los 6 actuadores)
+    btnReset.addEventListener("click", () => {
+      ACTUATORS.forEach((act) => updateActuator(act.id, MIN_ANGLE, false));
+      addLog(`PARO / RESET ejecutado: todos los actuadores a ${MIN_ANGLE}°.`, "warn");
+    });
+
+    btnClearLog.addEventListener("click", () => {
+      consoleLog.innerHTML = "";
+    });
+
+    // Inicializa las 6 tarjetas al cargar la página
+    renderActuators();
+    addLog("Interfaz lista. Conéctate a la red Wi-Fi del ESP32 y presiona 'Conectar'.", "info");
+  </script>
+</body>
+</html>

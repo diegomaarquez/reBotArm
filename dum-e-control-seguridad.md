@@ -68,4 +68,5 @@ La fuerza teórica del husillo T8 calculada en el reporte no aplica al tornillo 
 - [Diseño CAD y ensamble](dum-e-diseno-ensamble.md)
 - [Etapa de control](dum-e-etapa-control.md)
 - [Etapa de potencia](dum-e-etapa-potencia.md)
+- [Código del control web](dum-e-codigo-control-web.md)
 - [Inicio de D.U.M-E](index.md)

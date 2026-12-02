@@ -1,0 +1,101 @@
+---
+layout: default
+title: Código del control web
+parent: D.U.M-E
+nav_order: 9
+---
+
+# Código de la interfaz web del brazo
+
+<div class="site-page-intro">
+	<p class="site-eyebrow">SOFTWARE · HTML · JAVASCRIPT · WEBSOCKET</p>
+	<p class="site-page-lead">Análisis de la interfaz web que envía consignas de movimiento al ESP32 y recursos para descargar el código fuente.</p>
+</div>
+
+<nav class="site-section-navigation" aria-label="Secciones del código de control web">
+	<a href="#resumen">Resumen</a>
+	<a href="#actuadores">Actuadores</a>
+	<a href="#protocolo">Conexión y protocolo</a>
+	<a href="#simulacion">Simulación</a>
+	<a href="#seguridad">Seguridad</a>
+</nav>
+
+## Resumen
+{: #resumen }
+
+El archivo <a href="{{ '/assets/codigos/control_brazo_web.html' | relative_url }}" download><code>control_brazo_web.html</code></a> implementa la interfaz del operador en un único documento HTML. Combina la estructura de la página, estilos CSS y JavaScript; usa Tailwind CSS y las fuentes Inter/JetBrains Mono desde CDN para una presentación responsiva.
+
+<div class="control-web-summary">
+	<div class="control-web-summary__heading">
+		<span class="control-web-summary__eyebrow">CLIENTE WEB · WEBSOCKET · 6 ACTUADORES</span>
+		<h3>Del navegador al movimiento</h3>
+		<p>La página envía consignas de ángulo al servidor WebSocket del ESP32. El firmware recibe esos mensajes y debe traducirlos a señales para los drivers y servomotores.</p>
+	</div>
+	<div class="control-web-summary__grid">
+		<div><strong>Conexión</strong><span>ESP32 en modo Access Point</span></div>
+		<div><strong>Dirección inicial</strong><span><code>ws://192.168.4.1:81</code></span></div>
+		<div><strong>Rango de interfaz</strong><span>0°–300° por actuador</span></div>
+		<div><strong>Mensaje</strong><span><code>{"actuador": id, "angulo": grados}</code></span></div>
+	</div>
+</div>
+
+## Actuadores y controles
+{: #actuadores }
+
+La interfaz construye seis tarjetas y mantiene el ángulo objetivo de cada actuador en el navegador:
+
+| ID enviado | Etiqueta de la interfaz | Controles |
+|---:|---|---|
+| 1 | Base | Deslizador, entrada numérica y ajuste de ±5°. |
+| 2 | Hombro | Deslizador, entrada numérica y ajuste de ±5°. |
+| 3 | Codo | Deslizador, entrada numérica y ajuste de ±5°. |
+| 4 | Muñeca Pitch | Deslizador, entrada numérica y ajuste de ±5°. |
+| 5 | Muñeca Roll | Deslizador, entrada numérica y ajuste de ±5°. |
+| 6 | Efector / Pinza | Deslizador, entrada numérica y ajuste de ±5°. |
+
+El deslizador envía actualizaciones con un intervalo mínimo de 45 ms y conserva un envío pendiente para transmitir el valor más reciente. Los campos numéricos y botones de ajuste fino envían el cambio inmediatamente. El código convierte los valores a enteros; una entrada no numérica se convierte en 0°. Los valores se limitan localmente al intervalo 0°–300°. Esto no verifica el recorrido mecánico real, por lo que el firmware también debe validar rangos seguros específicos para cada articulación.
+
+## Conexión y protocolo
+{: #protocolo }
+
+1. El usuario configura la IP y el puerto; los valores iniciales son `192.168.4.1` y `81`.
+2. La página abre una conexión WebSocket sin cifrado (`ws://`) con el ESP32.
+3. Mientras no hay conexión, bloquea los controles de movimiento.
+4. Al mover un actuador, envía un objeto JSON con su ID y ángulo:
+
+   ```json
+   {"actuador": 3, "angulo": 150}
+   ```
+
+5. Los mensajes recibidos desde el ESP32 se muestran como texto en la consola. La página no interpreta una respuesta estructurada ni confirma que el motor haya alcanzado la posición solicitada.
+
+El código del navegador no configura el Access Point ni implementa el servidor WebSocket, el decodificador JSON, la asignación de pines o el control de motores del ESP32/RP2040. El firmware debe aceptar las claves `actuador` y `angulo`, usar los mismos IDs y aplicar su propia validación y lógica de seguridad.
+
+## Simulación, estado y reconexión
+{: #simulacion }
+
+- **Modo Simulación:** permite probar la interfaz sin hardware. Los mensajes solo se anotan en la consola; no se transmite ningún comando al brazo.
+- **Indicador y consola:** muestran el estado de conexión y eventos TX/RX con hora.
+- **Reconexión:** ante una caída inesperada, intenta reconectar cada 3 segundos hasta 30 segundos. El usuario puede cancelar los intentos.
+- **Prueba de caída:** el botón de simulación fuerza una desconexión simulada para probar el flujo de reconexión.
+
+## Seguridad y límites
+{: #seguridad }
+
+<div class="control-web-warning">
+	<strong>“Paro / Reset” no es un paro de emergencia.</strong>
+	<p>Ese botón envía el ángulo 0° a los seis actuadores. No corta la alimentación ni garantiza que el brazo se inmovilice de forma segura. El paro de emergencia debe ser físico, independiente del navegador y capaz de interrumpir la energía de los actuadores.</p>
+</div>
+
+La conexión usa `ws://` sin autenticación ni cifrado en el HTML. Úsala solo en una red local controlada; no expongas el servidor WebSocket a Internet ni a redes públicas. La simulación tampoco demuestra que el firmware, los límites mecánicos o el paro de emergencia funcionen.
+
+<p class="control-web-source">
+	<a href="{{ '/assets/codigos/control_brazo_web.html' | relative_url }}" download>Descargar el código fuente de la interfaz web</a>
+</p>
+
+## Navegación del proyecto
+
+- [Etapa de control](dum-e-etapa-control.md)
+- [Etapa de potencia](dum-e-etapa-potencia.md)
+- [Control y seguridad](dum-e-control-seguridad.md)
+- [Inicio de D.U.M-E](index.md)

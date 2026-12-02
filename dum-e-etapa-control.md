@@ -27,10 +27,10 @@ El microcontrolador instalado es el **DualMCU ESP32 + RP2040 – UNIT DevLab**. 
 
 | Procesador | Uso previsto |
 |---|---|
-| ESP32 | Comunicaciones, interfaz y coordinación externa. |
-| RP2040 | Generación determinista de señales de control y ejecución de rutinas locales. |
+| ESP32 | La interfaz web se conecta a su servidor WebSocket cuando opera como Access Point. |
+| RP2040 | La página web no especifica qué tareas ejecuta ni cómo se comunica con el ESP32. |
 
-La distribución final de funciones entre ESP32 y RP2040 debe confirmarse contra el firmware instalado. No se atribuyen todavía pines, bibliotecas, protocolo de comunicación, interfaz de usuario ni asignación de tareas sin documentación del programa real.
+La distribución final de funciones entre ESP32 y RP2040, además de pines, bibliotecas y comunicación interna, debe confirmarse contra el firmware instalado.
 
 ## Distribución de señales
 {: #distribucion }
