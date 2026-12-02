@@ -2405,12 +2405,22 @@ body:not(:has(.robot-arm-gallery)) #main-content blockquote {
   box-shadow: 0 10px 24px rgba(5, 9, 18, .15);
 }
 
-body:not(:has(.robot-arm-gallery)) #main-content pre,
-body:not(:has(.robot-arm-gallery)) #main-content .highlight,
 body:not(:has(.robot-arm-gallery)) #main-content .highlighter-rouge {
   border-color: rgba(168, 137, 242, .27);
   border-radius: .8rem;
   box-shadow: 0 12px 28px rgba(4, 9, 17, .19), inset 3px 0 #9b83e9;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content .highlighter-rouge > .highlight {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body:not(:has(.robot-arm-gallery)) #main-content .highlighter-rouge > .highlight > pre.highlight {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 body:not(:has(.robot-arm-gallery)) .pcb-stl-viewer,
