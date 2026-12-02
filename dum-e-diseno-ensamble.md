@@ -60,5 +60,6 @@ El prototipo utiliza tres garras accionadas por un tornillo impreso en 3D, con u
 - [Concepto y arquitectura](07-proyecto-dum-e.md)
 - [Cálculos y actuadores](dum-e-calculos-actuadores.md)
 - [Materiales, fabricación y BOM](dum-e-materiales-seguridad.md)
+- [Piezas STL impresas](dum-e-piezas-3d.md)
 - [Control y seguridad](dum-e-control-seguridad.md)
 - [Inicio de D.U.M-E](index.md)

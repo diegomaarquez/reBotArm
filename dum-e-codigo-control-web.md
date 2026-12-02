@@ -2,7 +2,7 @@
 layout: default
 title: Código del control web
 parent: D.U.M-E
-nav_order: 9
+nav_order: 10
 ---
 
 # Código de la interfaz web del brazo
@@ -131,6 +131,7 @@ La conexión usa `ws://` sin autenticación ni cifrado en el HTML. Úsala solo e
 ## Navegación del proyecto
 
 - [Etapa de control](dum-e-etapa-control.md)
+- [Piezas STL impresas](dum-e-piezas-3d.md)
 - [Código ESP32](dum-e-codigo-esp.md)
 - [Código RP2040](dum-e-codigo-rp2040.md)
 - [Etapa de potencia](dum-e-etapa-potencia.md)

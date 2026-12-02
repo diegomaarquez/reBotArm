@@ -2,7 +2,7 @@
 layout: default
 title: Control y seguridad
 parent: D.U.M-E
-nav_order: 6
+nav_order: 7
 ---
 
 # Control electrónico y seguridad

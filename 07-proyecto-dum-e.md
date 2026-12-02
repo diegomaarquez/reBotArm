@@ -62,6 +62,7 @@ Las páginas de [cálculos y actuadores](dum-e-calculos-actuadores.md), [verific
 - [Verificación estructural y gripper](dum-e-verificacion-estructural.md)
 - [Materiales, fabricación y BOM](dum-e-materiales-seguridad.md)
 - [Diseño CAD y ensamble](dum-e-diseno-ensamble.md)
+- [Piezas STL impresas](dum-e-piezas-3d.md)
 - [Control y seguridad](dum-e-control-seguridad.md)
 - [Etapa de control](dum-e-etapa-control.md)
 - [Etapa de potencia](dum-e-etapa-potencia.md)

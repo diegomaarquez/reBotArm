@@ -121,11 +121,21 @@ Este sitio documenta el reBot-DevArm rediseñado: arquitectura de seis articulac
 		<span class="site-project-navigation__description">Metodología paramétrica y secuencia de integración de las articulaciones.</span>
 		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
 	</a>
+	<a href="{{ '/dum-e-piezas-3d/' | relative_url }}">
+		<span class="site-project-navigation__meta">
+			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-cad"></use></svg></span>
+			<span class="site-project-navigation__category">IMPRESIÓN 3D · STL</span>
+			<span class="site-project-navigation__number">06</span>
+		</span>
+		<strong>Piezas STL impresas</strong>
+		<span class="site-project-navigation__description">Poleas, eslabones, muñeca, soporte Roll y componentes de la pinza disponibles para descargar.</span>
+		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
+	</a>
 	<a href="{{ '/dum-e-control-seguridad/' | relative_url }}">
 		<span class="site-project-navigation__meta">
 			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-control"></use></svg></span>
 			<span class="site-project-navigation__category">ELECTRÓNICA Y OPERACIÓN</span>
-			<span class="site-project-navigation__number">06</span>
+			<span class="site-project-navigation__number">07</span>
 		</span>
 		<strong>Control y seguridad</strong>
 		<span class="site-project-navigation__description">Alimentación, drivers, cinemática, perfiles de movimiento y limitaciones de seguridad.</span>
@@ -135,7 +145,7 @@ Este sitio documenta el reBot-DevArm rediseñado: arquitectura de seis articulac
 		<span class="site-project-navigation__meta">
 			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-board"></use></svg></span>
 			<span class="site-project-navigation__category">ELECTRÓNICA · CONTROL</span>
-			<span class="site-project-navigation__number">07</span>
+			<span class="site-project-navigation__number">08</span>
 		</span>
 		<strong>Etapa de control</strong>
 		<span class="site-project-navigation__description">DualMCU ESP32 + RP2040, señales de drivers y PWM de los servomotores.</span>
@@ -145,7 +155,7 @@ Este sitio documenta el reBot-DevArm rediseñado: arquitectura de seis articulac
 		<span class="site-project-navigation__meta">
 			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-power"></use></svg></span>
 			<span class="site-project-navigation__category">PCB · POTENCIA</span>
-			<span class="site-project-navigation__number">08</span>
+			<span class="site-project-navigation__number">09</span>
 		</span>
 		<strong>Etapa de potencia</strong>
 		<span class="site-project-navigation__description">Diagrama eléctrico, vista Gerber y modelo 3D de la distribución de alimentación.</span>
@@ -155,7 +165,7 @@ Este sitio documenta el reBot-DevArm rediseñado: arquitectura de seis articulac
 		<span class="site-project-navigation__meta">
 			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-code"></use></svg></span>
 			<span class="site-project-navigation__category">SOFTWARE · INTERFAZ WEB</span>
-			<span class="site-project-navigation__number">09</span>
+			<span class="site-project-navigation__number">10</span>
 		</span>
 		<strong>Código del control web</strong>
 		<span class="site-project-navigation__description">Análisis del HTML, controles, protocolo WebSocket, simulación y seguridad.</span>
@@ -165,7 +175,7 @@ Este sitio documenta el reBot-DevArm rediseñado: arquitectura de seis articulac
 		<span class="site-project-navigation__meta">
 			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-code"></use></svg></span>
 			<span class="site-project-navigation__category">FIRMWARE · ESP32</span>
-			<span class="site-project-navigation__number">10</span>
+			<span class="site-project-navigation__number">11</span>
 		</span>
 		<strong>Código del ESP32</strong>
 		<span class="site-project-navigation__description">Access Point, servidor WebSocket, validación JSON y retransmisión UART al RP2040.</span>
@@ -175,7 +185,7 @@ Este sitio documenta el reBot-DevArm rediseñado: arquitectura de seis articulac
 		<span class="site-project-navigation__meta">
 			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-code"></use></svg></span>
 			<span class="site-project-navigation__category">FIRMWARE · RP2040</span>
-			<span class="site-project-navigation__number">11</span>
+			<span class="site-project-navigation__number">12</span>
 		</span>
 		<strong>Código del RP2040</strong>
 		<span class="site-project-navigation__description">Recepción UART y control PWM de los servomotores de muñeca y gripper.</span>
@@ -185,7 +195,7 @@ Este sitio documenta el reBot-DevArm rediseñado: arquitectura de seis articulac
 		<span class="site-project-navigation__meta">
 			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-presentation"></use></svg></span>
 			<span class="site-project-navigation__category">DOCUMENTACIÓN</span>
-			<span class="site-project-navigation__number">12</span>
+			<span class="site-project-navigation__number">13</span>
 		</span>
 		<strong>Presentación</strong>
 		<span class="site-project-navigation__description">Consulta la presentación de D.U.M-E o descarga el archivo PowerPoint.</span>

@@ -2,7 +2,7 @@
 layout: default
 title: Etapa de potencia
 parent: D.U.M-E
-nav_order: 8
+nav_order: 9
 ---
 
 # Etapa de potencia del brazo

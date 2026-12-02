@@ -2,7 +2,7 @@
 layout: default
 title: Etapa de control
 parent: D.U.M-E
-nav_order: 7
+nav_order: 8
 ---
 
 # Etapa de control
