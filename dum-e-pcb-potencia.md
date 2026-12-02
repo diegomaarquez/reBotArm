@@ -35,6 +35,21 @@ El diagrama representa la conexión de la etapa de potencia basada en el módulo
 
 Antes de energizar el conjunto, comprobar que el diseño y la configuración real coincidan con la versión instalada del driver. Verificar límite de corriente, selección de pasos, tensión del motor, polaridad de las terminales y separación entre GND lógico y GND de potencia según las recomendaciones del fabricante.
 
+## Distribución real de la etapa de potencia
+
+El prototipo utiliza dos fuentes conmutadas de 12 V y 50 A, cada una con tres canales:
+
+| Fuente | Canal / conversor | Actuadores o carga |
+|---|---|---|
+| Fuente 1 | Canal 1 → step-down 5 V, 3 A | Servomotores y/o distribución final por confirmar |
+| Fuente 1 | Canal 2 → step-down 5 V, 3 A | Servomotores y/o distribución final por confirmar |
+| Fuente 1 | Canal 3 → step-up 12 V a 24 V | Motor NEMA 34 del hombro |
+| Fuente 2 | Canal 1 → DRV8825 | NEMA 17 de la base |
+| Fuente 2 | Canal 2 → DRV8825 | NEMA 17 del codo |
+| Fuente 2 | Canal 3 → DRV8825 | NEMA 17 del Pitch |
+
+Esta distribución debe completarse físicamente con los valores y separadores de masa utilizados en el prototipo. Cada canal de la fuente 2 entrega 12 V directamente al terminal de potencia de su DRV8825. La fuente 1 mantiene la alimentación separada de los servomotores y del NEMA 34 mediante los conversores.
+
 ## Mapa de pistas de la PCB
 {: #mapa-pcb }
 

@@ -60,6 +60,10 @@ Los tiempos son estimaciones del reporte y dependen de la impresora, el laminado
 | Ejes del gripper | Acero 6065 cortado y torneado, Ø8 mm | 3 | Mecanizados para el prototipo |
 | Rodamientos y base giratoria | Rodamientos 608ZZ y base giratoria/rodamiento de mesa | 12 + 1 según reporte | Comercial |
 | Bandas | Correas GT2/T2.5 | 1 kit | Comercial |
+| Fuente conmutada de motores | 12 V, 50 A, 3 canales | 2 | Comercial |
+| Conversores para servomotores | Step-down 12 V → 5 V, 3 A | 2 | Comercial |
+| Conversor del hombro | Step-up 12 V → 24 V | 1 | Comercial |
+| Drivers de NEMA 17 | DRV8825; uno por motor | 3 | Comercial |
 | Tornillería y fijaciones | Elementos métricos comerciales; medidas y cantidades no detalladas | No especificada | Comercial |
 
 ## Actuadores de la configuración final
