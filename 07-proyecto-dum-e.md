@@ -14,9 +14,9 @@ nav_order: 1
 
 ## ¿Qué es D.U.M-E?
 
-**D.U.M-E** significa *Dispositivo Universal de Manipulación Experimental*. El reporte lo identifica como un reBot-DevArm (B601) rediseñado para tareas de manipulación y *pick and place*. La cadena cinemática tiene seis articulaciones rotacionales y termina en una pinza impresa en 3D; en el prototipo se reemplazó el husillo propuesto inicialmente en el reporte.
+**D.U.M-E** significa *Dispositivo Universal de Manipulación Experimental*. Es un reBot-DevArm (B601) rediseñado para tareas de manipulación y *pick and place*. La cadena cinemática tiene seis articulaciones rotacionales y termina en una pinza impresa en 3D; el husillo del diseño inicial se sustituyó por un tornillo impreso.
 
-La referencia comercial indicada en el reporte tiene una carga nominal de 1,5 kg, masa propia de 4,5 kg y alcance horizontal aproximado de 768 mm. El rediseño busca reducir la masa suspendida: los actuadores principales se reubican hacia la base o la raíz del antebrazo y accionan las articulaciones mediante poleas y bandas síncronas. El reporte estima que la masa móvil de los eslabones se reduce a aproximadamente 1,2 kg; esta cifra requiere confirmarse con el ensamble terminado.
+El modelo de referencia tiene una carga nominal de 1,5 kg, masa propia de 4,5 kg y alcance horizontal aproximado de 768 mm. El rediseño busca reducir la masa suspendida: los actuadores principales se reubican hacia la base o la raíz del antebrazo y accionan las articulaciones mediante poleas y bandas síncronas. La masa móvil de los eslabones se estima en aproximadamente 1,2 kg; esta cifra requiere confirmación con el ensamble terminado.
 
 ## Cadena cinemática
 
@@ -32,7 +32,7 @@ La referencia comercial indicada en el reporte tiene una carga nominal de 1,5 kg
 
 ## Actuadores instalados
 
-La configuración final indicada para los motores paso a paso es de **tres NEMA 17**: base (Joint 1), codo (Joint 3) y muñeca Pitch (Joint 4); y **un NEMA 34** para el hombro (Joint 2). Esta configuración sustituye el conteo preliminar de cuatro NEMA 17 incluido en la BOM del reporte. La muñeca usa un RDS5180 de 80 kgf·cm para Yaw y un DS3240 de 40 kgf·cm para Roll; el gripper usa un DS3218 de 20 kgf·cm.
+La configuración final usa **tres NEMA 17**: base (Joint 1), codo (Joint 3) y muñeca Pitch (Joint 4); y **un NEMA 34** para el hombro (Joint 2). Esta configuración aclara el conteo preliminar de la BOM, que indicaba cuatro NEMA 17. La muñeca usa un RDS5180 de 80 kgf·cm para Yaw y un DS3240 de 40 kgf·cm para Roll; el gripper usa un DS3218 de 20 kgf·cm.
 
 ## Dimensiones nominales
 
@@ -43,18 +43,18 @@ La configuración final indicada para los motores paso a paso es de **tres NEMA 
 | Muñeca y gripper | L3 + L4 | 261,70 mm | Bloques de Pitch/Yaw, servo Roll y mecanismo de pinza. |
 | Alcance horizontal total | Ltotal | 768,38 mm (≈0,77 m) | Distancia desde el eje del hombro hasta la punta de agarre. |
 
-El alcance nominal se obtiene sumando los segmentos reportados: `Ltotal = L1 + L2 + (L3 + L4) = 264,08 + 242,60 + 261,70 = 768,38 mm`. Es una dimensión geométrica reportada; el alcance útil depende de límites articulares, interferencias y herramienta instalada.
+El alcance nominal se obtiene sumando las dimensiones de diseño: `Ltotal = L1 + L2 + (L3 + L4) = 264,08 + 242,60 + 261,70 = 768,38 mm`. Es una dimensión geométrica estimada; el alcance útil depende de límites articulares, interferencias y herramienta instalada.
 
 ## Criterios de rediseño
 
 1. **Reubicar masa inerte:** mover actuadores pesados hacia la base o la raíz del antebrazo para reducir inercia y momento gravitacional sobre los eslabones.
 2. **Usar transmisiones síncronas:** combinar poleas dentadas, bandas y ejes concéntricos manteniendo la geometría de transmisión durante la articulación del hombro.
 3. **Fabricar con impresión 3D y componentes comerciales:** imprimir estructura y poleas en PLA e integrar ejes inoxidables, rodamientos y tornillería.
-4. **Controlar carrera por firmware:** el reporte plantea no usar topes rígidos para evitar impactos que puedan fracturar piezas impresas; por eso depende de límites por software, que no sustituyen un paro físico de emergencia.
+4. **Controlar carrera por firmware:** definir límites articulares y perfiles de movimiento que eviten impactos y reduzcan esfuerzos sobre las piezas impresas.
 
 ## Alcance de los datos
 
-Las páginas de [cálculos y actuadores](dum-e-calculos-actuadores.md), [verificación estructural y gripper](dum-e-verificacion-estructural.md), [manufactura y BOM](dum-e-materiales-seguridad.md), [diseño y ensamble](dum-e-diseno-ensamble.md) y [control y seguridad](dum-e-control-seguridad.md) desarrollan las cifras y procedimientos del reporte. Los cálculos de fuerza del husillo describen únicamente la propuesta original y no aplican a la pinza impresa instalada. Salvo que se identifiquen explícitamente como pruebas, los demás valores se presentan como cálculos o especificaciones documentadas, no como prestaciones medidas o certificadas.
+Las páginas de [cálculos y actuadores](dum-e-calculos-actuadores.md), [verificación estructural y gripper](dum-e-verificacion-estructural.md), [manufactura y BOM](dum-e-materiales-seguridad.md), [diseño y ensamble](dum-e-diseno-ensamble.md) y [control y seguridad](dum-e-control-seguridad.md) desarrollan los cálculos, las especificaciones y los procedimientos del proyecto. Los cálculos de fuerza del husillo describen únicamente el diseño inicial y no aplican a la pinza impresa instalada. Salvo que se identifiquen explícitamente como pruebas, los valores son estimaciones y no prestaciones medidas o certificadas.
 
 ## Navegación del proyecto
 

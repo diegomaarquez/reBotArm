@@ -39,10 +39,30 @@ El archivo <a href="{{ '/assets/codigos/control_brazo_web.html' | relative_url }
 	</div>
 </div>
 
+<div class="control-web-flow" aria-label="Flujo de una orden de movimiento">
+	<div class="control-web-flow__step control-web-flow__step--operator">
+		<span>01</span><strong>Operador</strong><small>Elige actuador y ángulo</small>
+	</div>
+	<div class="control-web-flow__connector" aria-hidden="true">→</div>
+	<div class="control-web-flow__step control-web-flow__step--browser">
+		<span>02</span><strong>Navegador</strong><small>Valida y crea el JSON</small>
+	</div>
+	<div class="control-web-flow__connector" aria-hidden="true">→</div>
+	<div class="control-web-flow__step control-web-flow__step--network">
+		<span>03</span><strong>WebSocket</strong><small>Envía la consigna</small>
+	</div>
+	<div class="control-web-flow__connector" aria-hidden="true">→</div>
+	<div class="control-web-flow__step control-web-flow__step--robot">
+		<span>04</span><strong>ESP32 / brazo</strong><small>Firmware procesa la orden</small>
+	</div>
+</div>
+
 ## Actuadores y controles
 {: #actuadores }
 
 La interfaz construye seis tarjetas y mantiene el ángulo objetivo de cada actuador en el navegador:
+
+<div class="control-web-table-shell">
 
 | ID enviado | Etiqueta de la interfaz | Controles |
 |---:|---|---|
@@ -52,6 +72,8 @@ La interfaz construye seis tarjetas y mantiene el ángulo objetivo de cada actua
 | 4 | Muñeca Pitch | Deslizador, entrada numérica y ajuste de ±5°. |
 | 5 | Muñeca Roll | Deslizador, entrada numérica y ajuste de ±5°. |
 | 6 | Efector / Pinza | Deslizador, entrada numérica y ajuste de ±5°. |
+
+</div>
 
 El deslizador envía actualizaciones con un intervalo mínimo de 45 ms y conserva un envío pendiente para transmitir el valor más reciente. Los campos numéricos y botones de ajuste fino envían el cambio inmediatamente. El código convierte los valores a enteros; una entrada no numérica se convierte en 0°. Los valores se limitan localmente al intervalo 0°–300°. Esto no verifica el recorrido mecánico real, por lo que el firmware también debe validar rangos seguros específicos para cada articulación.
 
@@ -74,20 +96,33 @@ El código del navegador no configura el Access Point ni implementa el servidor 
 ## Simulación, estado y reconexión
 {: #simulacion }
 
-- **Modo Simulación:** permite probar la interfaz sin hardware. Los mensajes solo se anotan en la consola; no se transmite ningún comando al brazo.
-- **Indicador y consola:** muestran el estado de conexión y eventos TX/RX con hora.
-- **Reconexión:** ante una caída inesperada, intenta reconectar cada 3 segundos hasta 30 segundos. El usuario puede cancelar los intentos.
-- **Prueba de caída:** el botón de simulación fuerza una desconexión simulada para probar el flujo de reconexión.
+<div class="control-web-feature-grid">
+	<div class="control-web-feature control-web-feature--violet">
+		<span class="control-web-feature__icon" aria-hidden="true">◉</span>
+		<strong>Modo Simulación</strong>
+		<p>Prueba la interfaz sin hardware. Los mensajes solo aparecen en la consola; no se transmiten al brazo.</p>
+	</div>
+	<div class="control-web-feature control-web-feature--green">
+		<span class="control-web-feature__icon" aria-hidden="true">●</span>
+		<strong>Estado y consola</strong>
+		<p>Indicador de conexión y registro de eventos TX/RX con hora para seguir la comunicación.</p>
+	</div>
+	<div class="control-web-feature control-web-feature--orange">
+		<span class="control-web-feature__icon" aria-hidden="true">↻</span>
+		<strong>Reconexión automática</strong>
+		<p>Reintenta cada 3 segundos hasta 30 segundos. Puede cancelarse desde la interfaz; la simulación permite probar la caída.</p>
+	</div>
+</div>
 
 ## Seguridad y límites
 {: #seguridad }
 
 <div class="control-web-warning">
-	<strong>“Paro / Reset” no es un paro de emergencia.</strong>
-	<p>Ese botón envía el ángulo 0° a los seis actuadores. No corta la alimentación ni garantiza que el brazo se inmovilice de forma segura. El paro de emergencia debe ser físico, independiente del navegador y capaz de interrumpir la energía de los actuadores.</p>
+	<strong>El botón “Paro / Reset” envía una consigna de posición.</strong>
+	<p>Al pulsarlo, la página envía el ángulo 0° a los seis actuadores. El resultado depende de que el ESP32 reciba y procese correctamente esos mensajes.</p>
 </div>
 
-La conexión usa `ws://` sin autenticación ni cifrado en el HTML. Úsala solo en una red local controlada; no expongas el servidor WebSocket a Internet ni a redes públicas. La simulación tampoco demuestra que el firmware, los límites mecánicos o el paro de emergencia funcionen.
+La conexión usa `ws://` sin autenticación ni cifrado en el HTML. Úsala solo en una red local controlada; no expongas el servidor WebSocket a Internet ni a redes públicas. La simulación tampoco demuestra que el firmware o los límites mecánicos funcionen.
 
 <p class="control-web-source">
 	<a href="{{ '/assets/codigos/control_brazo_web.html' | relative_url }}" download>Descargar el código fuente de la interfaz web</a>

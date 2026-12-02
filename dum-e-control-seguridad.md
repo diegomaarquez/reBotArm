@@ -29,24 +29,22 @@ Arquitectura real de alimentación y control:
 
 **Fuente 2:** sus tres canales mantienen el suministro de 12 V independiente. El canal 1 va al DRV8825 de la base, el canal 2 al DRV8825 del codo y el canal 3 al DRV8825 del Pitch. Cada conexión debe llevar VMOT/VM y GND al driver del NEMA 17 correspondiente, además de STEP, DIR y habilitación desde el controlador. No conectar las tres fuentes de 12 V o sus canales en paralelo salvo que estén diseñadas y habilitadas para esa operación.
 
-Las señales del controlador deben referenciarse correctamente a GND; no confundir GND de control con GND de potencia y no unir aisladamente masas sin definir el punto común del sistema. Ajustar el límite de corriente de cada DRV8825 al NEMA 17 correspondiente, verificar polaridad, cableado, conmutación y regulación bajo carga. Preparar aislamiento y protección física para el cableado de potencia y mantener el paro de emergencia interrumpiendo la energía de los actuadores.
+Las señales del controlador deben referenciarse correctamente a GND; no confundir GND de control con GND de potencia y no unir aisladamente masas sin definir el punto común del sistema. Ajustar el límite de corriente de cada DRV8825 al NEMA 17 correspondiente, verificar polaridad, cableado, conmutación y regulación bajo carga. Preparar aislamiento y protección física para el cableado de potencia.
 
 ## Cinemática y generación de movimiento
 
-- **Cinemática:** el reporte plantea modelar cinemática directa e inversa mediante parámetros de Denavit–Hartenberg (D-H) para convertir posiciones cartesianas del efector en coordenadas articulares.
+- **Cinemática:** modelar cinemática directa e inversa mediante parámetros de Denavit–Hartenberg (D-H) para convertir posiciones cartesianas del efector en coordenadas articulares.
 - **Trayectorias:** propone perfiles trapezoidales de velocidad con rampas de aceleración y desaceleración para moderar picos inerciales sobre poleas impresas.
 - **Límites:** el firmware debe saturar los ángulos articulares (`soft-limits`) y detener el movimiento ante una orden de paro.
-- **Implementación pendiente de especificar:** no se incluyen en el reporte la tabla D-H completa, ecuaciones de cinemática, pines, límites angulares, velocidades, aceleraciones ni código de control; no se inventan en esta documentación.
+- **Implementación pendiente de especificar:** faltan la tabla D-H completa, ecuaciones de cinemática, pines, límites angulares, velocidades, aceleraciones y código de control.
 
 Una secuencia funcional de operación debe inicializar el controlador y los drivers, comprobar la referencia de posición, aceptar una consigna limitada, generar el perfil de movimiento, accionar las articulaciones y detenerse ante límites o condición de falla. La selección de sensores y método de *homing* requiere definirse en la implementación.
 
-## Seguridad: limitación importante del reporte
+## Seguridad operativa
 
-El reporte especifica que el prototipo **no cuenta con topes mecánicos rígidos ni interruptor físico de emergencia** y que se apoya en límites por software y un comando de detención desde la interfaz. Por tanto, esa descripción no constituye un sistema de seguridad completo: un error de firmware, pérdida de comunicación, fallo del controlador o pérdida de pasos puede impedir que el software detenga el movimiento.
+Antes de operar, comprobar los límites de movimiento, el comportamiento ante pérdida de comunicación y la respuesta a fallas del controlador. Añadir cubiertas para bandas, poleas y puntos de pellizco; probar con velocidad y corriente reducidas, sin carga y con una zona de exclusión.
 
-**No operar el brazo con carga ni habilitar actuadores de alta potencia hasta instalar y comprobar un paro de emergencia físico que interrumpa la energía de los actuadores.** Los límites por software son una protección complementaria, no un sustituto del paro físico. Añadir también cubiertas para bandas, poleas y puntos de pellizco; comprobar límites con velocidad y corriente reducidas, sin carga y con una zona de exclusión.
-
-La fuerza teórica del husillo T8 calculada en el reporte no aplica al tornillo impreso que acciona las tres garras. Mantener manos fuera de las garras, restringir fuerza y velocidad durante pruebas y medir la fuerza de cierre del mecanismo final antes de utilizarlo.
+La fuerza teórica del husillo T8 del diseño inicial no aplica al tornillo impreso que acciona las tres garras. Mantener manos fuera de las garras, restringir fuerza y velocidad durante pruebas y medir la fuerza de cierre del mecanismo final antes de utilizarlo.
 
 ## Datos por confirmar antes de una puesta en marcha
 
@@ -56,7 +54,7 @@ La fuerza teórica del husillo T8 calculada en el reporte no aplica al tornillo 
 - Verificar que el step-down del canal 1 entregue 5 V, 3 A al RDS5180 de Yaw.
 - Verificar que el step-down del canal 2 entregue 5 V, 3 A a la carga conjunta del DS3240 de Roll y el DS3218 del gripper.
 - Definir límites articulares, método de homing, perfiles de velocidad y respuesta ante pérdida de comunicación.
-- Incorporar y probar el paro de emergencia físico y las cubiertas mecánicas.
+- Verificar las cubiertas mecánicas y las protecciones necesarias para pruebas.
 - Validar que bandas, poleas, ejes, soportes impresos y gripper soporten las cargas reales.
 
 ## Navegación del proyecto

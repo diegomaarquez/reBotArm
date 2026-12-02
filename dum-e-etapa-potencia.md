@@ -107,7 +107,6 @@ El modelo GLB permite revisar la geometría, distribución de componentes y zona
 - Confirmar polaridad de +12 V y GND en el terminal J5.
 - Ajustar el límite de corriente del DRV8825 al motor instalado.
 - Comprobar la selección de microstepping y las señales STEP/DIR.
-- Mantener un E-stop físico que interrumpa la alimentación de los actuadores.
 - Realizar una prueba inicial sin carga y con corriente reducida.
 
 ## Navegación del proyecto

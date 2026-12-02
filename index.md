@@ -18,7 +18,7 @@ has_children: true
 	</div>
 </div>
 
-Este sitio amplía el reporte técnico del reBot-DevArm rediseñado: arquitectura de seis articulaciones, cálculo de torques, transmisiones, verificación estructural, manufactura, ensamble y control. Los resultados numéricos son los consignados o derivados de ese reporte; no sustituyen ensayos del prototipo. Las cargas, fuerzas de agarre y factores de seguridad deben comprobarse en el conjunto fabricado antes de operar.
+Este sitio documenta el reBot-DevArm rediseñado: arquitectura de seis articulaciones, cálculo de torques, transmisiones, verificación estructural, manufactura, ensamble y control. Los cálculos y especificaciones son referencias de diseño, no mediciones certificadas del prototipo. Las cargas y fuerzas de agarre deben validarse en el conjunto fabricado antes de operar.
 
 ## Explora el proyecto
 

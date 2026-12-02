@@ -16,6 +16,7 @@ nav_order: 7
 	<a href="#plataforma">Plataforma</a>
 	<a href="#distribucion">Distribución de señales</a>
 	<a href="#conexion">Conexión con actuadores</a>
+	<a href="{{ '/dum-e-codigo-control-web/' | relative_url }}">Código de control web</a>
 	<a href="#archivos">Diagrama, Gerber y 3D</a>
 	<a href="#comprobaciones">Comprobaciones</a>
 </nav>
@@ -138,7 +139,6 @@ Las vistas representan el diseño terminado de las caras de cobre, no una fabric
 - Ajustar la corriente de los DRV8825 con el motor desconectado o bajo carga reducida.
 - Comprobar niveles lógicos, tierra común y compatibilidad PWM.
 - Medir tensión estable de 5 V y 24 V bajo movimiento simultáneo.
-- Añadir un paro de emergencia físico que interrumpa la energía de todos los actuadores.
 - Ejecutar una prueba sin carga antes de integrar la carga nominal.
 
 ## Navegación del proyecto

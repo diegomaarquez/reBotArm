@@ -61,7 +61,7 @@ El esquema expresa la relación mecánica y la función general del brazo; no re
 | Impresión 3D | Base, soportes, articulaciones y piezas con volumen | Permite integrar formas y alojamientos en una pieza; la orientación y el material influyen en la resistencia. |
 | Corte láser CNC | Perfiles planos cortados desde una lámina | Requiere diseñar contornos 2D y uniones compatibles con el espesor y el ancho de corte. |
 
-El modelo tridimensional es la representación de referencia porque permite visualizar el volumen y la relación espacial de las piezas. Para reproducir las formas que se muestran, la impresión 3D es la alternativa más directa; el corte láser requiere convertir los componentes en perfiles y placas. La elección es una comparación técnica de compatibilidad geométrica, no un reporte de fabricación.
+El modelo tridimensional es la representación de referencia porque permite visualizar el volumen y la relación espacial de las piezas. Para reproducir las formas que se muestran, la impresión 3D es la alternativa más directa; el corte láser requiere convertir los componentes en perfiles y placas. La elección es una comparación técnica de compatibilidad geométrica, no una declaración de fabricación.
 
 ### Organización del sistema
 {: #arquitectura }
