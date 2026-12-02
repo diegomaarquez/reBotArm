@@ -1,20 +1,20 @@
 ---
 layout: default
-title: PCB de potencia
+title: Etapa de potencia
 parent: D.U.M-E
 nav_order: 7
 ---
 
-# PCB de potencia del brazo
+# Etapa de potencia del brazo
 
 <div class="site-page-intro">
 	<p class="site-eyebrow">ELECTRÓNICA · ALIMENTACIÓN · CONTROL DE ACTUADORES</p>
-	<p class="site-page-lead">Diagrama eléctrico, mapa de pistas y modelo tridimensional de la PCB diseñada para integrar la alimentación y las señales de potencia del brazo.</p>
+	<p class="site-page-lead">Diagrama eléctrico, vista Gerber y modelo tridimensional de la PCB diseñada para integrar la alimentación y las señales de potencia del brazo.</p>
 </div>
 
-<nav class="site-section-navigation" aria-label="Secciones de la PCB de potencia">
+<nav class="site-section-navigation" aria-label="Secciones de la etapa de potencia">
 	<a href="#diagrama-electrico">Diagrama eléctrico</a>
-	<a href="#mapa-pcb">Mapa de la PCB</a>
+	<a href="#gerber">Vista Gerber</a>
 	<a href="#modelo-3d">Modelo 3D</a>
 </nav>
 
@@ -54,13 +54,13 @@ El canal 3 de la fuente 1 permanece separado y alimenta el step-up de 12 V a 24 
 
 No conectar las salidas de los reguladores ni los canales en paralelo sin verificar que la topología lo permita. Comprobar la tensión y la capacidad bajo movimiento simultáneo, especialmente en el grupo compartido de 5 V del canal 2.
 
-## Mapa de pistas de la PCB
-{: #mapa-pcb }
+## Vista Gerber de la PCB
+{: #gerber }
 
-La imagen siguiente presenta el diseño terminado de la PCB, mostrado como mapa de pistas y planos. Las zonas rojas y azules representan cobre en caras opuestas del tablero y permiten revisar la distribución de señales, conectores y rutas de alimentación.
+La imagen siguiente presenta el diseño terminado de la PCB en su vista Gerber. Las zonas rojas y azules representan cobre en caras opuestas del tablero y permiten revisar la distribución de señales, conectores y rutas de alimentación.
 
-<a class="pcb-diagram-link" href="{{ '/assets/PCB_Potencia/Pot_PCB.png' | relative_url }}" data-lightbox-trigger data-lightbox-caption="PCB de potencia fabricada y mapa de pistas" aria-label="Ver mapa de pistas de la PCB a tamaño completo">
-	<img src="{{ '/assets/PCB_Potencia/Pot_PCB.png' | relative_url }}" alt="Mapa de pistas de la PCB de potencia del brazo" loading="lazy">
+<a class="pcb-diagram-link" href="{{ '/assets/PCB_Potencia/Pot_PCB.png' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Vista Gerber de la PCB de potencia" aria-label="Ver vista Gerber de la PCB a tamaño completo">
+	<img src="{{ '/assets/PCB_Potencia/Pot_PCB.png' | relative_url }}" alt="Vista Gerber de la PCB de potencia del brazo" loading="lazy">
 </a>
 
 El mapa muestra:

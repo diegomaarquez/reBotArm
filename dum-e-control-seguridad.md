@@ -22,7 +22,7 @@ Arquitectura real de alimentación y control:
 | Fuente 1 — 12 V, 50 A, 3 canales | Canal 1 alimenta el step-down del RDS5180 de 80 kgf·cm. Canal 2 alimenta el step-down que distribuye 5 V a los DS3218 de 40 y 20 kgf·cm. Canal 3 alimenta el step-up de 12 V a 24 V del NEMA 34. |
 | Fuente 2 — 12 V, 50 A, 3 canales | Cada canal entrega 12 V directamente a un DRV8825: base, codo o Pitch, alimentando los tres NEMA 17. |
 | Servomotores | RDS5180 (80 kgf·cm) en Yaw, DS3218 (40 kgf·cm) en Roll y DS3218 (20 kgf·cm) para el gripper. |
-| Controlador maestro | Por confirmar contra la implementación instalada. |
+| Controlador maestro | DualMCU ESP32 + RP2040 – UNIT DevLab. Se detalla en [Etapa de control](dum-e-etapa-control.md). |
 | Referencia eléctrica | Mantener las tierras comunes y separaciones adecuadas entre control, servos y potencia según el diseño real. |
 
 **Fuente 1:** el canal 1 sale a 12 V hacia un step-down configurado a 5 V y 3 A; su salida positiva alimenta únicamente el RDS5180 de 80 kgf·cm de Yaw y su negativa comparte GND con el resto del sistema de control. El canal 2 sale a otro step-down de 5 V y 3 A; su salida positiva se divide entre el DS3218 de 40 kgf·cm de Roll y el DS3218 de 20 kgf·cm del gripper. Separar o verificar el consumo pico de ambos servomotores, ya que comparten ese regulador. El canal 3 entrega 12 V al step-up configurado a 24 V; la salida positiva alimenta el NEMA 34 del hombro y la negativa vuelve a la tierra de potencia correspondiente.
@@ -66,5 +66,6 @@ La fuerza teórica del husillo T8 calculada en el reporte no aplica al tornillo 
 - [Verificación estructural y gripper](dum-e-verificacion-estructural.md)
 - [Materiales, fabricación y BOM](dum-e-materiales-seguridad.md)
 - [Diseño CAD y ensamble](dum-e-diseno-ensamble.md)
-- [PCB de potencia](dum-e-pcb-potencia.md)
+- [Etapa de control](dum-e-etapa-control.md)
+- [Etapa de potencia](dum-e-etapa-potencia.md)
 - [Inicio de D.U.M-E](index.md)
