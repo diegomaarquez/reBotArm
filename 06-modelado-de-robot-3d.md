@@ -232,7 +232,9 @@ La cantidad exacta y el modelo de los servos dependen de cómo se distribuyan lo
 ## Programa y operación con MicroPython
 {: #programacion }
 
-El control se ejecuta en el RP2040 mediante MicroPython. La estructura funcional del programa comprende la inicialización de las salidas de control, la recepción o definición de una orden, la conversión de esa orden a una posición objetivo y la actualización de las señales de los servos.
+El control se ejecuta en el DualMCU mediante MicroPython. El ESP32 crea el Access Point y recibe las órdenes WebSocket; las transmite por UART al RP2040. El RP2040 inicializa los servomotores y ejecuta las órdenes correspondientes a los actuadores 4, 5 y 6.
+
+El firmware instalado se describe por separado en las secciones [Código ESP32](dum-e-codigo-esp.md) y [Código RP2040](dum-e-codigo-rp2040.md).
 
 ### Flujo de operación
 {: #flujo }

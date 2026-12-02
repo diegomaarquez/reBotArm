@@ -91,7 +91,7 @@ El deslizador envía actualizaciones con un intervalo mínimo de 45 ms y conserv
 
 5. Los mensajes recibidos desde el ESP32 se muestran como texto en la consola. La página no interpreta una respuesta estructurada ni confirma que el motor haya alcanzado la posición solicitada.
 
-El código del navegador no configura el Access Point ni implementa el servidor WebSocket, el decodificador JSON, la asignación de pines o el control de motores del ESP32/RP2040. El firmware debe aceptar las claves `actuador` y `angulo`, usar los mismos IDs y aplicar su propia validación y lógica de seguridad.
+El código del navegador no configura el Access Point ni implementa el servidor WebSocket ni el control de motores. Esa parte está implementada en el ESP32 mediante `boot_esp.py`: valida los IDs y ángulos, crea la trama JSON y la transmite por UART al RP2040. El RP2040 recibe la trama en `main_rasp.py` y controla los actuadores 4–6 definidos en `boot_rasp.py`.
 
 ## Simulación, estado y reconexión
 {: #simulacion }
@@ -131,6 +131,8 @@ La conexión usa `ws://` sin autenticación ni cifrado en el HTML. Úsala solo e
 ## Navegación del proyecto
 
 - [Etapa de control](dum-e-etapa-control.md)
+- [Código ESP32](dum-e-codigo-esp.md)
+- [Código RP2040](dum-e-codigo-rp2040.md)
 - [Etapa de potencia](dum-e-etapa-potencia.md)
 - [Control y seguridad](dum-e-control-seguridad.md)
 - [Inicio de D.U.M-E](index.md)

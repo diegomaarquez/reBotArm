@@ -541,6 +541,7 @@ body:has(#main-content .robot-arm-gallery) .page-content {
   margin-top: 3rem;
   padding: .7rem 0 .7rem 1rem;
   border-left: 3px solid var(--robot-accent);
+  font-family: Georgia, "Times New Roman", serif;
   border-bottom: 1px solid var(--robot-line);
   color: var(--robot-text) !important;
 }
@@ -1354,6 +1355,7 @@ body:has(#main-content .robot-arm-gallery) .page-content {
 .main-content h2 {
   padding-left: .85rem;
   border-left: 3px solid #78b4dd;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 .main-content h3 {

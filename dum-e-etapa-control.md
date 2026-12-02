@@ -17,6 +17,8 @@ nav_order: 7
 	<a href="#distribucion">Distribución de señales</a>
 	<a href="#conexion">Conexión con actuadores</a>
 	<a href="{{ '/dum-e-codigo-control-web/' | relative_url }}">Código de control web</a>
+	<a href="{{ '/dum-e-codigo-esp/' | relative_url }}">Código ESP32</a>
+	<a href="{{ '/dum-e-codigo-rp2040/' | relative_url }}">Código RP2040</a>
 	<a href="#archivos">Diagrama, Gerber y 3D</a>
 	<a href="#comprobaciones">Comprobaciones</a>
 </nav>
@@ -28,10 +30,10 @@ El microcontrolador instalado es el **DualMCU ESP32 + RP2040 – UNIT DevLab**. 
 
 | Procesador | Uso previsto |
 |---|---|
-| ESP32 | La interfaz web se conecta a su servidor WebSocket cuando opera como Access Point. |
-| RP2040 | La página web no especifica qué tareas ejecuta ni cómo se comunica con el ESP32. |
+| ESP32 | Crea el Access Point, sirve la comunicación WebSocket y recibe los mensajes JSON de la interfaz web. |
+| RP2040 | Recibe por UART los comandos enviados por el ESP32 y controla los servomotores asignados a los actuadores 4, 5 y 6. |
 
-La distribución final de funciones entre ESP32 y RP2040, además de pines, bibliotecas y comunicación interna, debe confirmarse contra el firmware instalado.
+La comunicación final usa WebSocket entre navegador y ESP32, y UART entre ESP32 y RP2040. El funcionamiento completo está explicado por separado en [Código ESP32](dum-e-codigo-esp.md) y [Código RP2040](dum-e-codigo-rp2040.md). Los componentes de potencia y los límites mecánicos deben validarse antes de operar.
 
 ## Distribución de señales
 {: #distribucion }
@@ -145,6 +147,9 @@ Las vistas representan el diseño terminado de las caras de cobre, no una fabric
 
 - [Control y seguridad](dum-e-control-seguridad.md)
 - [Etapa de potencia](dum-e-etapa-potencia.md)
+- [Código ESP32](dum-e-codigo-esp.md)
+- [Código RP2040](dum-e-codigo-rp2040.md)
+- [Código del control web](dum-e-codigo-control-web.md)
 - [Cálculos y actuadores](dum-e-calculos-actuadores.md)
 - [Diseño CAD y ensamble](dum-e-diseno-ensamble.md)
 - [Inicio de D.U.M-E](index.md)

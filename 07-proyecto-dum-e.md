@@ -65,5 +65,8 @@ Las páginas de [cálculos y actuadores](dum-e-calculos-actuadores.md), [verific
 - [Control y seguridad](dum-e-control-seguridad.md)
 - [Etapa de control](dum-e-etapa-control.md)
 - [Etapa de potencia](dum-e-etapa-potencia.md)
+- [Código del control web](dum-e-codigo-control-web.md)
+- [Código ESP32](dum-e-codigo-esp.md)
+- [Código RP2040](dum-e-codigo-rp2040.md)
 - [Presentación](dum-e-presentacion.md)
 - [Inicio de D.U.M-E](index.md)

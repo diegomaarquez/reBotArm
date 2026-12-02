@@ -161,11 +161,31 @@ Este sitio documenta el reBot-DevArm rediseñado: arquitectura de seis articulac
 		<span class="site-project-navigation__description">Análisis del HTML, controles, protocolo WebSocket, simulación y seguridad.</span>
 		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
 	</a>
+	<a href="{{ '/dum-e-codigo-esp/' | relative_url }}">
+		<span class="site-project-navigation__meta">
+			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-code"></use></svg></span>
+			<span class="site-project-navigation__category">FIRMWARE · ESP32</span>
+			<span class="site-project-navigation__number">10</span>
+		</span>
+		<strong>Código del ESP32</strong>
+		<span class="site-project-navigation__description">Access Point, servidor WebSocket, validación JSON y retransmisión UART al RP2040.</span>
+		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
+	</a>
+	<a href="{{ '/dum-e-codigo-rp2040/' | relative_url }}">
+		<span class="site-project-navigation__meta">
+			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-code"></use></svg></span>
+			<span class="site-project-navigation__category">FIRMWARE · RP2040</span>
+			<span class="site-project-navigation__number">11</span>
+		</span>
+		<strong>Código del RP2040</strong>
+		<span class="site-project-navigation__description">Recepción UART y control PWM de los servomotores de muñeca y gripper.</span>
+		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
+	</a>
 	<a href="{{ '/dum-e-presentacion/' | relative_url }}">
 		<span class="site-project-navigation__meta">
 			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-presentation"></use></svg></span>
 			<span class="site-project-navigation__category">DOCUMENTACIÓN</span>
-			<span class="site-project-navigation__number">10</span>
+			<span class="site-project-navigation__number">12</span>
 		</span>
 		<strong>Presentación</strong>
 		<span class="site-project-navigation__description">Consulta la presentación de D.U.M-E o descarga el archivo PowerPoint.</span>
