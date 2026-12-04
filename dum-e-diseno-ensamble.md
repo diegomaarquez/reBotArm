@@ -61,6 +61,14 @@ El prototipo utiliza tres garras accionadas por un tornillo impreso en 3D, con u
 
 En las pruebas por partes, las bandas se mantuvieron firmes sobre las poleas, estas giraron y la muñeca funcionó. Sin embargo, al integrar todos los componentes, el brazo no logró funcionar como un sistema completo.
 
+<figure>
+	<video controls preload="metadata" aria-label="Prueba de movimiento de la muñeca y el gripper">
+		<source src="{{ '/assets/videos/prueba.mp4' | relative_url }}" type="video/mp4">
+		Tu navegador no puede reproducir este video.
+	</video>
+	<figcaption>Prueba funcional de la muñeca y el gripper</figcaption>
+</figure>
+
 ## Conclusión y reflexión final
 
 El proyecto permitió diseñar, fabricar y probar distintos componentes del brazo, pero el funcionamiento de las partes por separado no garantizó que el sistema integrado funcionara. La integración final no fue exitosa, por lo que no se alcanzó el objetivo de operar el brazo completo.
