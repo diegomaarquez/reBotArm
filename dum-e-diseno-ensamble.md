@@ -59,7 +59,13 @@ El prototipo utiliza tres garras accionadas por un tornillo impreso en 3D, con u
 ## Resultados observados en las pruebas
 {: #resultados-pruebas }
 
-Se realizó el ensamble final del brazo. Durante las pruebas, las bandas se mantuvieron firmes sobre las poleas, las poleas giraron y la muñeca funcionó.
+En las pruebas por partes, las bandas se mantuvieron firmes sobre las poleas, estas giraron y la muñeca funcionó. Sin embargo, al integrar todos los componentes, el brazo no logró funcionar como un sistema completo.
+
+## Conclusión y reflexión final
+
+El proyecto permitió diseñar, fabricar y probar distintos componentes del brazo, pero el funcionamiento de las partes por separado no garantizó que el sistema integrado funcionara. La integración final no fue exitosa, por lo que no se alcanzó el objetivo de operar el brazo completo.
+
+Como reflexión, aprendimos que es necesario validar desde antes las conexiones mecánicas, eléctricas y de control entre los subsistemas, y reservar tiempo para hacer pruebas progresivas de integración. El resultado muestra que el proyecto avanzó en varias partes, pero también que aún hace falta depurar y probar el conjunto para conseguir un funcionamiento confiable.
 
 ## Archivos editables de Inventor y planos
 
