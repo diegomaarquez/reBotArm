@@ -24,6 +24,9 @@ has_children: true
 	</figure>
 </div>
 
+<p><strong>Integrantes:</strong> Diego Márquez Alemán, Fernando Pérez Peña Zentella y Diego Bravo Pérez.</p>
+<p><strong>Documentación del proyecto:</strong> <a href="{{ '/' | absolute_url }}">{{ '/' | absolute_url }}</a></p>
+
 Este sitio documenta el reBot-DevArm rediseñado: arquitectura de seis articulaciones, cálculo de torques, transmisiones, verificación estructural, manufactura, ensamble y control. Los cálculos y especificaciones son referencias de diseño, no mediciones certificadas del prototipo. Las cargas y fuerzas de agarre deben validarse en el conjunto fabricado antes de operar.
 
 ## Explora el proyecto

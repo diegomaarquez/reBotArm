@@ -14,6 +14,8 @@ nav_order: 13
 
 El visor de Microsoft Office muestra una copia preparada sin las fuentes incrustadas que provocaban errores al cargarlas. Puede sustituirlas por las fuentes disponibles en el visor; para conservar la presentación original, usa el enlace de descarga. El visor requiere conexión a internet y que el sitio publicado sea accesible.
 
+**Integrantes:** Diego Márquez Alemán, Fernando Pérez Peña Zentella y Diego Bravo Pérez.
+
 <div class="responsive-embed">
 	<iframe
 		src="https://view.officeapps.live.com/op/embed.aspx?src={{ '/assets/Dume-visor.pptx' | absolute_url | uri_escape }}"

@@ -77,6 +77,10 @@ La interfaz construye seis tarjetas y mantiene el ángulo objetivo de cada actua
 
 El deslizador envía actualizaciones con un intervalo mínimo de 45 ms y conserva un envío pendiente para transmitir el valor más reciente. Los campos numéricos y botones de ajuste fino envían el cambio inmediatamente. El código convierte los valores a enteros; una entrada no numérica se convierte en 0°. Los valores se limitan localmente al intervalo 0°–300°. Esto no verifica el recorrido mecánico real, por lo que el firmware también debe validar rangos seguros específicos para cada articulación.
 
+## Correspondencia con el prototipo
+
+La interfaz asigna los IDs 1–6 a base, hombro, codo, muñeca Pitch, muñeca Roll y gripper. El firmware RP2040 publicado asigna los IDs 4–6 a gripper, muñeca 1 y muñeca 2, respectivamente; por tanto, las etiquetas de la interfaz y las salidas físicas no coinciden. Además, el diseño mecánico documenta seis articulaciones más el actuador del gripper. No usar la interfaz para mover el prototipo hasta confirmar y unificar la tabla de actuadores, sus salidas y los límites.
+
 ## Conexión y protocolo
 {: #protocolo }
 

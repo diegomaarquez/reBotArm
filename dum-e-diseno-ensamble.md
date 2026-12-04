@@ -56,6 +56,50 @@ El prototipo utiliza tres garras accionadas por un tornillo impreso en 3D, con u
 - Confirmar en CAD y en el prototipo que los cables no se tensen ni se pellizquen durante la articulación.
 - La secuencia documenta el diseño reportado; no reemplaza instrucciones de montaje con cotas, pares de apriete ni planos de fabricación completos.
 
+## Resultados observados en las pruebas
+{: #resultados-pruebas }
+
+| Sistema probado | Observación |
+|---|---|
+| Motores NEMA | No se observó movimiento durante la prueba. El firmware publicado del RP2040 todavía no genera señales STEP/DIR: los comandos de los actuadores 1–3 solo se reciben y reportan como no asignados. Por ello, el resultado coincide con la implementación de control disponible y no permite concluir que el motor o el driver estén dañados. |
+| Servomotores | Se observó movimiento acompañado de temblor. La causa no está determinada; el siguiente paso de diagnóstico es comprobar la señal PWM y medir la alimentación en los terminales mientras se mueve cada servo. |
+
+No operar el brazo con carga mientras el temblor siga presente. Para localizar su origen, probar un servo a la vez, verificar la referencia común de señal y tierra y medir la tensión durante el movimiento. La integración de los NEMA requiere primero definir las salidas STEP/DIR/ENABLE y completar el firmware para los drivers instalados.
+
+## Archivos editables de Inventor y planos
+
+La carpeta del proyecto conserva piezas y ensambles CAD de las etapas MKI, MKII y MKIII, además de los archivos de las bandas y la muñeca. También incluye planos de las placas de acrílico en PDF y DXF. Para abrir correctamente los ensambles `.iam`, conserva la estructura de carpetas junto con sus piezas `.ipt`.
+
+<div class="stl-catalog">
+	<article class="stl-catalog__item">
+		<span class="stl-catalog__meta">ENSAMBLE GENERAL · MKIII</span>
+		<strong><code>DUM-E_MKIII.iam</code></strong>
+		<p>Ensamble general de Inventor guardado en la carpeta principal del proyecto CAD.</p>
+		<a href="{{ '/Inventor/DUM-E/DUM-E_MKIII.iam' | relative_url }}" download>Descargar ensamble MKIII</a>
+	</article>
+	<article class="stl-catalog__item">
+		<span class="stl-catalog__meta">ENSAMBLE · MKII</span>
+		<strong><code>Dum-E_MKII.iam</code></strong>
+		<p>Ensamble de la etapa MKII con sus piezas y subensambles asociados.</p>
+		<a href="{{ '/Inventor/DUM-E/MKII/Dum-E_MKII.iam' | relative_url }}" download>Descargar ensamble MKII</a>
+	</article>
+	<article class="stl-catalog__item">
+		<span class="stl-catalog__meta">PLANOS DE BASE · PDF Y DXF</span>
+		<strong>Placas superior e inferior de acrílico</strong>
+		<p>Archivos de consulta e intercambio para revisar las dos placas de la base.</p>
+		<a href="{{ '/Inventor/DUM-E/Acrilico/base_abajo.pdf' | relative_url }}" download>Plano PDF · base inferior</a>
+		<a href="{{ '/Inventor/DUM-E/Acrilico/base_abajo.dxf' | relative_url }}" download>Plano DXF · base inferior</a>
+		<a href="{{ '/Inventor/DUM-E/Acrilico/base_arriba.pdf' | relative_url }}" download>Plano PDF · base superior</a>
+		<a href="{{ '/Inventor/DUM-E/Acrilico/base_arriba.dxf' | relative_url }}" download>Plano DXF · base superior</a>
+	</article>
+</div>
+
+<p class="control-web-source">
+	<a href="https://github.com/diegomaarquez/reBotArm/tree/main/Inventor/DUM-E" target="_blank" rel="noopener noreferrer">Explorar la carpeta CAD completa en GitHub</a>
+</p>
+
+El repositorio contiene también los subensambles y componentes de cada etapa, incluidos archivos de poleas y bandas, muñeca, piezas `.stl` y modelos intercambiables. Al descargar un ensamble desde esta página, descarga también la carpeta CAD correspondiente para mantener disponibles sus referencias.
+
 ## Galería del proceso de diseño y ensamble
 
 Las imágenes recorren el proyecto desde el modelado de la base y las transmisiones en Inventor hasta el prototipo ensamblado. Filtra por etapa o abre cualquier foto para verla ampliada y recorrer la galería.

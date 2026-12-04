@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFamily revision="1.0" category="SBELTS" thumbnail="T2-5-DIN7721.jpg" measuresystem="metric" name="%1%" desc="%2%" profile="single">
+  <Parameters>
+    <DisplayName src="fixed" dt="string" units="ul">%2%</DisplayName>
+    <Size src="table" dt="string" units="ul"/>
+    <Pitch src="fixed" dt="number" units="mm">2.0</Pitch>
+    <S src="fixed" dt="number" units="mm">1.38</S>
+    <ht src="fixed" dt="number" units="mm">0.75</ht>
+    <PitchOfst src="fixed" dt="number" units="mm">0.254</PitchOfst>
+    <beta src="fixed" dt="number" units="deg">0.0</beta>
+    <Height src="fixed" dt="number" units="mm">1.52</Height>
+    <ra src="fixed" dt="number" units="mm">0.55</ra>
+    <rr src="fixed" dt="number" units="mm">0.55</rr>
+    <Width0 src="fixed" dt="number" units="mm">6.0</Width0>
+    <Width src="table" dt="number" units="mm" />
+    <Teeth src="table" dt="number" units="ul" />
+    <MaxFlexFq src="fixed" dt="number" units="Hz">100.0</MaxFlexFq>
+    <MaxSpeed src="fixed" dt="number" units="m/s">50.0</MaxSpeed>
+    <Weight src="fixed" dt="number" units="kg/m">0.009</Weight>
+    <Dpkmin src="fixed" dt="number" units="mm">6.0</Dpkmin>
+    <MaxTension src="fixed" dt="number" units="N">85.0</MaxTension>
+  </Parameters>
+  <Members>
+    <Member moniker="6-GT2-50" >
+      <Size>6GT2 x 100</Size>
+      <Width>6.0</Width>
+      <Teeth>50</Teeth>
+    </Member>
+    <Member moniker="6-GT2-70" >
+      <Size>6GT2 x 140</Size>
+      <Width>6.0</Width>
+      <Teeth>70</Teeth>
+    </Member>
+    <Member moniker="6-GT2-80" >
+      <Size>6GT2 x 160</Size>
+      <Width>6.0</Width>
+      <Teeth>80</Teeth>
+    </Member>
+    <Member moniker="6-GT2-100" >
+      <Size>6GT2 x 200</Size>
+      <Width>6.0</Width>
+      <Teeth>100</Teeth>
+    </Member>
+    <Member moniker="6-GT2-116" >
+      <Size>6GT2 x 232</Size>
+      <Width>6.0</Width>
+      <Teeth>116</Teeth>
+    </Member>
+    <Member moniker="6-GT2-125" >
+      <Size>6GT2 x 250</Size>
+      <Width>6.0</Width>
+      <Teeth>125</Teeth>
+    </Member>
+    <Member moniker="6-GT2-140" >
+      <Size>6GT2 x 280</Size>
+      <Width>6.0</Width>
+      <Teeth>140</Teeth>
+    </Member>
+    <Member moniker="6-GT2-150" >
+      <Size>6GT2 x 300</Size>
+      <Width>6.0</Width>
+      <Teeth>150</Teeth>
+    </Member>
+    <Member moniker="6-GT2-160" >
+      <Size>6GT2 x 320</Size>
+      <Width>6.0</Width>
+      <Teeth>160</Teeth>
+    </Member>
+    <Member moniker="6-GT2-175" >
+      <Size>6GT2 x 350</Size>
+      <Width>6.0</Width>
+      <Teeth>175</Teeth>
+    </Member>
+    <Member moniker="6-GT2-190" >
+      <Size>6GT2 x 380</Size>
+      <Width>6.0</Width>
+      <Teeth>190</Teeth>
+    </Member>
+    <Member moniker="6-GT2-200" >
+      <Size>6GT2 x 400</Size>
+      <Width>6.0</Width>
+      <Teeth>200</Teeth>
+    </Member>
+    <Member moniker="6-GT2-225" >
+      <Size>6GT2 x 450</Size>
+      <Width>6.0</Width>
+      <Teeth>225</Teeth>
+    </Member>
+    <Member moniker="6-GT2-250" >
+      <Size>6GT2 x 500</Size>
+      <Width>6.0</Width>
+      <Teeth>250</Teeth>
+    </Member>
+    <Member moniker="6-GT2-275" >
+      <Size>6GT2 x 550</Size>
+      <Width>6.0</Width>
+      <Teeth>275</Teeth>
+    </Member>
+    <Member moniker="6-GT2-300" >
+      <Size>6GT2 x 600</Size>
+      <Width>6.0</Width>
+      <Teeth>300</Teeth>
+    </Member>
+    <Member moniker="6-GT2-350" >
+      <Size>6GT2 x 700</Size>
+      <Width>6.0</Width>
+      <Teeth>350</Teeth>
+    </Member>
+    <Member moniker="6-GT2-400" >
+      <Size>6GT2 x 800</Size>
+      <Width>6.0</Width>
+      <Teeth>400</Teeth>
+    </Member>
+    <Member moniker="6-GT2-450" >
+      <Size>6GT2 x 900</Size>
+      <Width>6.0</Width>
+      <Teeth>450</Teeth>
+    </Member>
+  </Members>
+</CustomFamily>

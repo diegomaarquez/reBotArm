@@ -33,6 +33,8 @@ El RP2040 es el receptor de órdenes del lado de ejecución del DualMCU. Interpr
 
 Los actuadores 1, 2 y 3 no están implementados en este firmware.
 
+Esta asignación tampoco coincide con las etiquetas del control web: ahí los IDs 4, 5 y 6 son Pitch, Roll y gripper. En el diseño del brazo hay seis articulaciones y un actuador adicional para el gripper. La tabla de IDs y el cableado de las tres salidas PWM deben corresponderse antes de operar desde la interfaz.
+
 ## Arranque y configuración
 {: #arranque }
 
@@ -87,7 +89,9 @@ El PWM usa 50 Hz, apropiado para muchos servomotores convencionales. Sin embargo
 	<p>Este firmware controla solo los actuadores 4–6. La base, el codo y el Pitch requieren control de motor paso a paso, señales STEP/DIR/ENABLE y límites físicos que todavía no existen en estos archivos.</p>
 </div>
 
-También falta comprobar:
+En la prueba reportada, los motores NEMA no se movieron. Esto es consistente con el firmware mostrado: los actuadores 1–3 no tienen asignación ni generan señales STEP/DIR. El resultado no determina por sí solo si los motores, drivers o cableado presentan fallas.
+
+Antes de usar los servos en el brazo, validar:
 
 - La correspondencia física entre los IDs 4, 5 y 6 y las articulaciones reales.
 - El sentido y recorrido de cada servo.
