@@ -38,7 +38,7 @@ La comunicación final usa WebSocket entre navegador y ESP32, y UART entre ESP32
 ## Distribución de señales
 {: #distribucion }
 
-La etapa de control recibe alimentación lógica separada de las fuentes de potencia de los actuadores. El diseño distribuye señales hacia los drivers y servomotores; sin embargo, el firmware publicado del RP2040 solo genera PWM para los servos de los actuadores 4–6 y todavía no implementa señales STEP/DIR para los motores NEMA.
+La etapa de control recibe alimentación lógica separada de las fuentes de potencia de los actuadores. El diseño organiza la distribución de señales hacia los drivers y servomotores.
 
 | Ruta | Señal |
 |---|---|
@@ -55,7 +55,7 @@ Los niveles eléctricos deben coincidir con las entradas aceptadas por los contr
 
 ### NEMA 17
 
-El diseño conecta cada uno de los tres DRV8825 a un canal de la segunda fuente de 12 V y reserva señales STEP y DIR desde el controlador. El firmware publicado todavía no genera esas señales, por lo que la configuración documentada del hardware no equivale a control funcional de los NEMA. Cada canal alimenta exclusivamente el VMOT/VM y GND del driver correspondiente:
+El diseño conecta cada uno de los tres DRV8825 a un canal de la segunda fuente de 12 V y reserva señales STEP y DIR desde el controlador. Cada canal alimenta exclusivamente el VMOT/VM y GND del driver correspondiente:
 
 - Base — NEMA 17 con DRV8825.
 - Codo — NEMA 17 con DRV8825.

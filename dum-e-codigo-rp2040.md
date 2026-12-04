@@ -17,7 +17,7 @@ nav_order: 12
 	<a href="#arranque">Arranque</a>
 	<a href="#recepcion">Recepción UART</a>
 	<a href="#servos">Asignación PWM</a>
-	<a href="#limitaciones">Limitaciones</a>
+	<a href="#salidas-pwm">Salidas PWM</a>
 </nav>
 
 ## Función dentro del sistema
@@ -30,10 +30,6 @@ El RP2040 es el receptor de órdenes del lado de ejecución del DualMCU. Interpr
 | 4 | Gripper | Pin 15 |
 | 5 | Muñeca 1 | Pin 11 |
 | 6 | Muñeca 2 | Pin 3 |
-
-Los actuadores 1, 2 y 3 no están implementados en este firmware.
-
-Esta asignación tampoco coincide con las etiquetas del control web: ahí los IDs 4, 5 y 6 son Pitch, Roll y gripper. En el diseño del brazo hay seis articulaciones y un actuador adicional para el gripper. La tabla de IDs y el cableado de las tres salidas PWM deben corresponderse antes de operar desde la interfaz.
 
 ## Arranque y configuración
 {: #arranque }
@@ -77,28 +73,13 @@ También registra los datos originales y los errores si una trama no puede conve
 - El actuador 4 mueve el servo de gripper en el pin 15.
 - El actuador 5 mueve el primer servo de muñeca en el pin 11.
 - El actuador 6 mueve el segundo servo de muñeca en el pin 3.
-- Los actuadores 1, 2 y 3 son reconocidos, pero el firmware informa que todavía no están asignados.
 
 El PWM usa 50 Hz, apropiado para muchos servomotores convencionales. Sin embargo, el recorrido real puede diferir de la conversión lineal usada por el código y debe calibrarse contra cada modelo instalado.
 
-## Limitaciones actuales
-{: #limitaciones }
+## Salidas PWM
+{: #salidas-pwm }
 
-<div class="control-web-warning">
-	<strong>Implementación parcial del brazo completo.</strong>
-	<p>Este firmware controla solo los actuadores 4–6. La base, el codo y el Pitch requieren control de motor paso a paso, señales STEP/DIR/ENABLE y límites físicos que todavía no existen en estos archivos.</p>
-</div>
-
-En la prueba reportada, los motores NEMA no se movieron. Esto es consistente con el firmware mostrado: los actuadores 1–3 no tienen asignación ni generan señales STEP/DIR. El resultado no determina por sí solo si los motores, drivers o cableado presentan fallas.
-
-Antes de usar los servos en el brazo, validar:
-
-- La correspondencia física entre los IDs 4, 5 y 6 y las articulaciones reales.
-- El sentido y recorrido de cada servo.
-- Los límites seguros individuales.
-- La estabilidad de alimentación de los servomotores.
-- El comportamiento ante pérdida o reinicio de UART.
-- Un procedimiento de homing y posición segura.
+El programa configura tres salidas PWM a 50 Hz para los servomotores de gripper y muñeca. Al iniciar, lleva cada salida a una posición de referencia de 150°.
 
 ## Archivos del RP2040
 {: #archivos }

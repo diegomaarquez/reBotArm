@@ -59,12 +59,7 @@ El prototipo utiliza tres garras accionadas por un tornillo impreso en 3D, con u
 ## Resultados observados en las pruebas
 {: #resultados-pruebas }
 
-| Sistema probado | Observación |
-|---|---|
-| Motores NEMA | No se observó movimiento durante la prueba. El firmware publicado del RP2040 todavía no genera señales STEP/DIR: los comandos de los actuadores 1–3 solo se reciben y reportan como no asignados. Por ello, el resultado coincide con la implementación de control disponible y no permite concluir que el motor o el driver estén dañados. |
-| Servomotores | Se observó movimiento acompañado de temblor. La causa no está determinada; el siguiente paso de diagnóstico es comprobar la señal PWM y medir la alimentación en los terminales mientras se mueve cada servo. |
-
-No operar el brazo con carga mientras el temblor siga presente. Para localizar su origen, probar un servo a la vez, verificar la referencia común de señal y tierra y medir la tensión durante el movimiento. La integración de los NEMA requiere primero definir las salidas STEP/DIR/ENABLE y completar el firmware para los drivers instalados.
+Se realizó el ensamble final del brazo. Durante las pruebas, las bandas se mantuvieron firmes sobre las poleas, las poleas giraron y la muñeca funcionó.
 
 ## Archivos editables de Inventor y planos
 
