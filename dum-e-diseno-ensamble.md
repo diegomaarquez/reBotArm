@@ -3,6 +3,7 @@ layout: default
 title: Diseño CAD y ensamble
 parent: D.U.M-E
 nav_order: 5
+permalink: /dum-e-diseno-ensamble/index.html
 ---
 
 # Diseño CAD y ensamble mecánico

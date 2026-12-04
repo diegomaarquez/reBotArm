@@ -111,7 +111,7 @@ Este sitio documenta el reBot-DevArm rediseñado: arquitectura de seis articulac
 		<span class="site-project-navigation__description">Parámetros de impresión, tolerancias, componentes y tiempos estimados.</span>
 		<span class="site-project-navigation__action">Explorar sección <span aria-hidden="true">↗</span></span>
 	</a>
-	<a href="{{ '/dum-e-diseno-ensamble/' | relative_url }}">
+	<a href="{{ '/dum-e-diseno-ensamble/index.html' | relative_url }}">
 		<span class="site-project-navigation__meta">
 			<span class="site-project-navigation__icon"><svg aria-hidden="true"><use href="#dum-icon-cad"></use></svg></span>
 			<span class="site-project-navigation__category">CAD Y MECÁNICA</span>
