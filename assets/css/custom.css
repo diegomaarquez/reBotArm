@@ -1082,6 +1082,140 @@ body:has(#main-content .robot-arm-gallery) .page-content {
   font-size: .75rem;
 }
 
+.assembly-gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin: 1.25rem 0;
+}
+
+.assembly-gallery-toolbar p {
+  margin: 0;
+  color: #34434f;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.assembly-gallery-toolbar p span {
+  margin-left: .45rem;
+  color: #657581;
+  font-size: .75rem;
+  font-weight: 400;
+}
+
+.assembly-gallery-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  padding: .25rem;
+  border: 1px solid #d5dde3;
+  border-radius: .4rem;
+  background: #f3f6f7;
+}
+
+.assembly-gallery-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.25rem;
+  padding: .35rem .65rem;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  background: transparent;
+  color: #53636e;
+  font: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.assembly-gallery-filters button span {
+  opacity: .7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .68rem;
+}
+
+.assembly-gallery-filters button:hover {
+  color: #17251f;
+}
+
+.assembly-gallery-filters button[aria-pressed="true"] {
+  background: #246c5b;
+  color: #fff;
+}
+
+.assembly-gallery-filters button:focus-visible,
+.assembly-gallery a:focus-visible {
+  outline: 2px solid #246c5b;
+  outline-offset: 3px;
+}
+
+.assembly-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2.5rem;
+}
+
+.assembly-gallery figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d5dde3;
+  border-radius: .35rem;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(28, 48, 62, .08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.assembly-gallery figure:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(28, 48, 62, .16);
+}
+
+.assembly-gallery figure[hidden] {
+  display: none;
+}
+
+.assembly-gallery a {
+  display: block;
+  overflow: hidden;
+  background: #e9eef1;
+  cursor: zoom-in;
+}
+
+.assembly-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.assembly-gallery a:hover img {
+  transform: scale(1.035);
+}
+
+.assembly-gallery figcaption {
+  padding: .7rem .85rem;
+  color: #465660;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .assembly-gallery-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .assembly-gallery-filters {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 600px) {
   #main-content:has(.robot-arm-gallery) main > h1 {
     font-size: 2.1rem;

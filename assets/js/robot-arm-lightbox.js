@@ -1,4 +1,4 @@
-const gallery = document.querySelector(".robot-arm-gallery");
+const gallery = document.querySelector(".robot-arm-gallery, .assembly-gallery");
 const dialog = document.querySelector("[data-image-lightbox]");
 const routeLinks = document.querySelectorAll(".robot-arm-route-nav a");
 const routeSections = Array.from(routeLinks, (link) => document.querySelector(link.hash)).filter(Boolean);
@@ -40,7 +40,8 @@ if (gallery) {
       filterButtons.forEach((filter) => {
         filter.setAttribute("aria-pressed", String(filter === button));
       });
-      countLabel.textContent = `${String(gallery.querySelectorAll("figure:not([hidden])").length).padStart(2, "0")} piezas`;
+      const count = String(gallery.querySelectorAll("figure:not([hidden])").length).padStart(2, "0");
+      countLabel.textContent = `${count} ${countLabel.dataset.galleryUnit || "piezas"}`;
     });
   });
 }

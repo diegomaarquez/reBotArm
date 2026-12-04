@@ -55,6 +55,83 @@ El prototipo utiliza tres garras accionadas por un tornillo impreso en 3D, con u
 - Confirmar en CAD y en el prototipo que los cables no se tensen ni se pellizquen durante la articulación.
 - La secuencia documenta el diseño reportado; no reemplaza instrucciones de montaje con cotas, pares de apriete ni planos de fabricación completos.
 
+## Galería del proceso de diseño y ensamble
+
+Las imágenes recorren el proyecto desde el modelado de la base y las transmisiones en Inventor hasta el prototipo ensamblado. Filtra por etapa o abre cualquier foto para verla ampliada y recorrer la galería.
+
+<div class="assembly-gallery-toolbar">
+	<p>Explora el proceso <span data-gallery-count data-gallery-unit="fotografías">10 fotografías</span></p>
+	<div class="assembly-gallery-filters" role="group" aria-label="Filtrar fotos del proceso">
+		<button type="button" data-gallery-filter="all" aria-pressed="true">Todas <span>10</span></button>
+		<button type="button" data-gallery-filter="cad" aria-pressed="false">Diseño CAD <span>6</span></button>
+		<button type="button" data-gallery-filter="ensamble" aria-pressed="false">Ensamble <span>3</span></button>
+		<button type="button" data-gallery-filter="prototipo" aria-pressed="false">Prototipo final <span>1</span></button>
+	</div>
+</div>
+
+<div class="assembly-gallery">
+	<figure data-gallery-category="cad">
+		<a href="{{ '/assets/proceso/base.png' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Diseño 3D de la base giratoria en Autodesk Inventor" aria-label="Ampliar el diseño 3D de la base">
+			<img src="{{ '/assets/proceso/base.png' | relative_url }}" alt="Modelo CAD de la base con motores y transmisión" loading="lazy">
+		</a>
+		<figcaption>Modelado 3D de la base</figcaption>
+	</figure>
+	<figure data-gallery-category="cad">
+		<a href="{{ '/assets/proceso/creacion_bandas.png' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Primer diseño de las bandas que transmiten movimiento al hombro" aria-label="Ampliar el primer diseño de las bandas del hombro">
+			<img src="{{ '/assets/proceso/creacion_bandas.png' | relative_url }}" alt="Vista CAD inicial de las bandas de transmisión del hombro" loading="lazy">
+		</a>
+		<figcaption>Diseño de las bandas del hombro · primera vista</figcaption>
+	</figure>
+	<figure data-gallery-category="cad">
+		<a href="{{ '/assets/proceso/creacion_bandas2.png' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Segunda vista del diseño de las bandas del hombro en Inventor" aria-label="Ampliar la segunda vista de las bandas del hombro">
+			<img src="{{ '/assets/proceso/creacion_bandas2.png' | relative_url }}" alt="Vista lateral CAD de las bandas y poleas del hombro" loading="lazy">
+		</a>
+		<figcaption>Diseño de las bandas del hombro · segunda vista</figcaption>
+	</figure>
+	<figure data-gallery-category="cad">
+		<a href="{{ '/assets/proceso/creacion_yaw_roll.png' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Proceso de diseño de los movimientos Yaw y Roll de la muñeca" aria-label="Ampliar el diseño CAD de la muñeca Yaw y Roll">
+			<img src="{{ '/assets/proceso/creacion_yaw_roll.png' | relative_url }}" alt="Modelo CAD de la muñeca con los mecanismos Yaw y Roll" loading="lazy">
+		</a>
+		<figcaption>Diseño de la muñeca · Yaw y Roll</figcaption>
+	</figure>
+	<figure data-gallery-category="cad">
+		<a href="{{ '/assets/proceso/diseno_roll_base.png' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Diseño de la base de montaje del servo para el movimiento Roll" aria-label="Ampliar el diseño de la base del servo Roll">
+			<img src="{{ '/assets/proceso/diseno_roll_base.png' | relative_url }}" alt="Modelo CAD de la base del servo que acciona el Roll" loading="lazy">
+		</a>
+		<figcaption>Base del servo de Roll</figcaption>
+	</figure>
+	<figure data-gallery-category="cad">
+		<a href="{{ '/assets/proceso/planos.jpg' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Bocetos de la muñeca junto al hombro y codo modelados en Inventor" aria-label="Ampliar la foto de los bocetos y el modelo del brazo">
+			<img src="{{ '/assets/proceso/planos.jpg' | relative_url }}" alt="Bocetos de la muñeca y modelo CAD del hombro y codo" loading="lazy">
+		</a>
+		<figcaption>Bocetos de la muñeca y CAD del hombro y codo</figcaption>
+	</figure>
+	<figure data-gallery-category="ensamble">
+		<a href="{{ '/assets/proceso/ensamble_sin_base.jpg' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Ensamble del brazo sin la base rotatoria" aria-label="Ampliar el ensamble del brazo sin base rotatoria">
+			<img src="{{ '/assets/proceso/ensamble_sin_base.jpg' | relative_url }}" alt="Brazo robótico ensamblado sin la base rotatoria" loading="lazy">
+		</a>
+		<figcaption>Ensamble del brazo sin la base rotatoria</figcaption>
+	</figure>
+	<figure data-gallery-category="ensamble">
+		<a href="{{ '/assets/proceso/gripper_ensamble.jpg' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Proceso de ensamble del gripper en Autodesk Inventor" aria-label="Ampliar el proceso de ensamble CAD del gripper">
+			<img src="{{ '/assets/proceso/gripper_ensamble.jpg' | relative_url }}" alt="Ensamble del gripper de tres garras en Autodesk Inventor" loading="lazy">
+		</a>
+		<figcaption>Ensamble del gripper en Inventor</figcaption>
+	</figure>
+	<figure data-gallery-category="ensamble">
+		<a href="{{ '/assets/proceso/partes.jpeg' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Piezas impresas en 3D, motores y servos antes del ensamble" aria-label="Ampliar la foto de las piezas impresas, motores y servos">
+			<img src="{{ '/assets/proceso/partes.jpeg' | relative_url }}" alt="Piezas impresas en 3D, motores, servos y componentes del brazo" loading="lazy">
+		</a>
+		<figcaption>Piezas impresas, motores y servos</figcaption>
+	</figure>
+	<figure data-gallery-category="prototipo">
+		<a href="{{ '/assets/proceso/resultado.jpg' | relative_url }}" data-lightbox-trigger data-lightbox-caption="Prototipo del brazo robótico ensamblado físicamente" aria-label="Ampliar la foto del prototipo final ensamblado">
+			<img src="{{ '/assets/proceso/resultado.jpg' | relative_url }}" alt="Prototipo físico del brazo robótico ya ensamblado" loading="lazy">
+		</a>
+		<figcaption>Prototipo final ensamblado</figcaption>
+	</figure>
+</div>
+
 ## Navegación del proyecto
 
 - [Concepto y arquitectura](07-proyecto-dum-e.md)
